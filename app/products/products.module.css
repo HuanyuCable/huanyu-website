@@ -61,7 +61,27 @@
 }
 
 .section { padding: 66px 0; }
-.powerSection { background: #fff; }
+.powerSection { background: #fff; scroll-margin-top: 80px; }
+.guideLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  justify-self: end;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 15px;
+}
+.guideLinks a { padding-block: 8px; }
+.guideLinks a::after { content: " →"; color: var(--orange-dark); }
+.guideLinks a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.guideLinks a:focus-visible, .powerGrid .productCard:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.powerGrid .cardCue { color: #455d70; font-size: 13px; line-height: 1.4; font-weight: 500; }
+@media (max-width: 860px) {
+  .guideLinks { justify-self: start; }
+}
 .buildingSection { background: #f3f6f8; border-block: 1px solid #dfe6eb; }
 .renewableSection { background: #fff; }
 .sectionHeading {

@@ -34,7 +34,7 @@ export const products: Product[] = [
       "Our primary product family for underground distribution, industrial facilities and infrastructure projects. Configurations can be developed around conductor, insulation, armour, sheath and project specification requirements.",
     metaTitle: "Armoured Cable Manufacturer | STA & SWA 0.6/1kV | HUANYU CABLE",
     metaDescription:
-      "0.6/1kV armoured power cables for underground, industrial and infrastructure projects: XLPE-insulated YJV22 (STA)/YJV32 (SWA), plus PVC-insulated VV22/VV32.",
+      "Compare 0.6/1 kV multicore STA and SWA armoured cable examples. Check the armour, insulation and outer sheath before sending your cable schedule.",
     imagePath: "/images/products/low-voltage-xlpe/yjv22-yjv23-hero.png",
     detailImagePath: "/images/products/low-voltage-xlpe/yjv22-yjv23-hero.png",
     imageAlt: "Low-voltage armoured power cable product family",
@@ -57,7 +57,7 @@ export const products: Product[] = [
       "Medium voltage XLPE power cables for distribution networks, substations and industrial projects, including unarmoured, steel tape armoured and steel wire armoured designs reviewed per project.",
     metaTitle: "Medium Voltage XLPE Cable Manufacturer | Up to 35kV | HUANYU CABLE",
     metaDescription:
-      "Medium voltage XLPE cables from 3.6/6 to 26/35 kV. IEC 60502-2 applies only within its voltage scope; 35 kV designs require separate standards review.",
+      "Check medium-voltage XLPE cable ratings, compare single-core and three-core layouts and identify the metallic screen details needed for a quotation.",
     detailVariant: "medium-voltage-xlpe",
     imagePath: "/images/products/medium-voltage-xlpe/mv-xlpe-hero.png",
     detailImagePath: "/images/products/medium-voltage-xlpe/mv-xlpe-hero.png",
@@ -86,7 +86,7 @@ export const products: Product[] = [
       "LSZH, flame-retardant and fire-resistant cable options for public buildings, transit systems, data centers and critical power circuits. Requirements are reviewed against the base cable structure and project specification.",
     metaTitle: "LSZH & Fire-safe Cable Products | HUANYU CABLE",
     metaDescription:
-      "Finished LSZH, flame-retardant and fire-resistant power, building wire and control cable options reviewed against project specifications.",
+      "Compare LSZH, flame-retardant and fire-resistant cable requirements. Check which materials, test methods and documents to include in your enquiry.",
     detailVariant: "lszh-fire-safe",
     imagePath: "/images/products/final-refined/home-lszh-core-card.webp",
     detailImagePath: "/images/products/lszh-fire-safe/lszh-fire-safe-hero.png",
@@ -252,7 +252,7 @@ export const products: Product[] = [
       "Combined product family page for low-voltage XLPE power cables including YJV, YJY, YJLV and YJLV22, covering copper and aluminium conductor options, PVC or PE sheath options, and unarmoured or steel tape armoured constructions.",
     metaTitle: "Low Voltage XLPE Cable Manufacturer | 0.6/1kV | HUANYU CABLE",
     metaDescription:
-      "0.6/1kV low voltage XLPE power cables with copper or aluminium conductors, PVC/PE sheath and IEC 60502-1 project review. Send BOQ for quotation.",
+      "Compare 0.6/1 kV copper and aluminium XLPE power cables. Check core sizes, sheath options and cable markings before requesting a quote.",
     detailVariant: "low-voltage-xlpe-family",
     imagePath: "/images/products/low-voltage-xlpe/xlpe-family-hero-yjv-yjy-yjlv-yjlv22.png",
     detailImagePath: "/images/products/low-voltage-xlpe/xlpe-family-hero-yjv-yjy-yjlv-yjlv22.png",

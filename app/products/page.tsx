@@ -29,18 +29,9 @@ const powerProducts: ProductEntry[] = [
     href: "/products/low-voltage-armoured-power-cables",
     image: "/images/products/products-main-v3/01_low_voltage_armoured_power_cables_APPROVED.png",
     imageAlt: "Low-voltage armoured power cable product view",
-    cue: "STA / SWA construction options",
+    cue: "Compare steel tape and steel wire armour for multicore cables.",
     fit: "contain",
     position: "50% 43%",
-  },
-  {
-    title: "Low Voltage XLPE Power Cables",
-    href: "/products/low-voltage-xlpe-power-cables",
-    image: "/images/products/products-main-v3/02_low_voltage_xlpe_power_cables_APPROVED.png",
-    imageAlt: "Low-voltage XLPE power cable family",
-    cue: "0.6/1 kV · XLPE insulated",
-    fit: "contain",
-    position: "50% 42%",
   },
   {
     title: "Medium Voltage XLPE Power Cables",
@@ -52,11 +43,20 @@ const powerProducts: ProductEntry[] = [
     position: "50% 42%",
   },
   {
+    title: "Low Voltage XLPE Power Cables",
+    href: "/products/low-voltage-xlpe-power-cables",
+    image: "/images/products/products-main-v3/02_low_voltage_xlpe_power_cables_APPROVED.png",
+    imageAlt: "Low-voltage XLPE power cable family",
+    cue: "Start with Cu/XLPE/PVC or Al/XLPE/PVC.",
+    fit: "contain",
+    position: "50% 42%",
+  },
+  {
     title: "LSZH & Fire-safe Cables",
     href: "/products/lszh-fire-safe-cables",
     image: "/images/products/products-main-v3/04_lszh_fire_safe_cables_APPROVED.png",
     imageAlt: "LSZH and fire-safe cable product options",
-    cue: "LSZH, flame-retardant and fire-resistant options by project specification.",
+    cue: "Match the specified fire tests to your cable design.",
     fit: "contain",
     position: "50% 50%",
   },
@@ -208,7 +208,10 @@ export default function ProductsPage() {
               <span className={styles.sectionEyebrow}>01 / Power &amp; Infrastructure</span>
               <h2 id="power-products-title">Power &amp; Infrastructure Cables</h2>
             </div>
-            <p>Cable solutions for power distribution, industrial facilities and infrastructure projects.</p>
+            <nav className={styles.guideLinks} aria-label="Cable identification">
+              <Link href="/resources/how-to-identify-cable-specifications#5-what-a-cable-marking-can-tell-you-and-what-it-cannot">Read a cable marking</Link>
+              <Link href="/resources/how-to-identify-cable-specifications#chinese-model-references">Find Chinese and regional cable codes</Link>
+            </nav>
           </div>
           <div className={styles.powerGrid}>
             {powerProducts.map((product) => <ProductCard key={product.href} product={product} />)}

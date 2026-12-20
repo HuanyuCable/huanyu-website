@@ -6,7 +6,83 @@ export type BuyerGuide = {
   description: string;
   excerpt: string;
   tags?: string[];
+  markdownSection?: "Buyer Guides" | "Standards & Specification Guides";
 };
+
+const markdownGuides: Omit<BuyerGuide, "shortTitle">[] = [
+  {
+    slug: "cu-xlpe-swa-pvc-cable-meaning",
+    markdownSection: "Standards & Specification Guides",
+    tags: ["Buyer Guide", "Armoured Cable"],
+    title: "How to Read Cu/XLPE/SWA/PVC on a Cable Schedule",
+    metaTitle: "Cu/XLPE/SWA/PVC Cable Meaning and YJV32 Checks",
+    description: "Read a 4-core 95 mm² SWA cable line, check PVC bedding and see when a Chinese YJV32 or YJV22 offer needs clarification.",
+    excerpt: "Check the bedding, steel armour and drum lengths in three offers for the same 4-core feeder.",
+  },
+  {
+    slug: "copper-tape-vs-copper-wire-screen-mv-cables",
+    markdownSection: "Buyer Guides",
+    tags: ["Buyer Guide", "Medium Voltage"],
+    title: "Copper Tape vs Copper Wire Screens in Medium-Voltage Cables",
+    metaTitle: "Copper Tape vs Copper Wire Screens in MV Cables",
+    description: "Compare 0.1 mm copper tape and a 25 mm² wire screen on an 8.7/15 kV cable. Check the screen location, area basis and fault duty.",
+    excerpt: "Find out what a /25 marking tells you and which screen details still need a drawing.",
+  },
+  {
+    slug: "3-5-core-vs-4-core-cable",
+    markdownSection: "Buyer Guides",
+    tags: ["Buyer Guide", "Low Voltage"],
+    title: "3.5 Core vs 4 Core Cable — What Size Is the Fourth Core?",
+    metaTitle: "3.5 Core vs 4 Core Cable and Reduced Neutral Sizes",
+    description: "Read a 3.5C × 95 mm² cable enquiry, confirm the fourth conductor’s size and function and write an order line a factory can check.",
+    excerpt: "Turn “3.5C × 95” into a clear order line once the engineer confirms the fourth core.",
+  },
+  {
+    slug: "11kv-15kv-33kv-cable-voltage-ratings",
+    markdownSection: "Standards & Specification Guides",
+    tags: ["Buyer Guide", "Medium Voltage"],
+    title: "11 kV, 15 kV and 33 kV Cables — How to Read Voltage Ratings",
+    metaTitle: "11 kV, 15 kV and 33 kV Cable Voltage Ratings",
+    description: "Read U₀/U (Uₘ), resolve conflicting voltage labels and review a Chinese 35 kV proposal against a 19/33 kV armoured cable tender.",
+    excerpt: "Separate network voltage from cable rating before comparing a 33 kV tender with a 35 kV proposal.",
+  },
+  {
+    slug: "xlpe-vs-pvc-insulation-power-cables",
+    markdownSection: "Buyer Guides",
+    tags: ["Buyer Guide", "Low Voltage"],
+    title: "XLPE vs PVC Insulation in Low-Voltage Power Cables",
+    metaTitle: "XLPE vs PVC Insulation in LV Cables | YJV and VV",
+    description: "Compare Cu/XLPE/PVC with Cu/PVC/PVC, identify the insulation in Chinese YJV and VV codes and check the original fire requirements.",
+    excerpt: "Two offers have the same PVC sheath. Check the insulation, temperature data and fire requirements.",
+  },
+  {
+    slug: "copper-vs-aluminium-power-cable-quotations",
+    markdownSection: "Buyer Guides",
+    tags: ["Buyer Guide", "Cable Procurement"],
+    title: "Copper vs Aluminium Power Cables — How to Compare Two Offers",
+    metaTitle: "Copper vs Aluminium Power Cable Quotations",
+    description: "Compare YJV and YJLV cable offers from China. Check conductor sizing, termination costs, drum lengths and the approval needed for a change.",
+    excerpt: "Work through a 2,000 m cable comparison, including connections, installation costs and packing.",
+  },
+  {
+    slug: "pvc-vs-pe-outer-sheath-power-cables",
+    markdownSection: "Buyer Guides",
+    tags: ["Buyer Guide", "Cable Construction"],
+    title: "PVC vs PE Outer Sheath — What to Specify for a Power Cable",
+    metaTitle: "PVC vs PE Cable Sheath for Outdoor and Indoor Routes",
+    description: "Review PVC and PE cable sheaths for sunlight, wet ducts and building entry. Compare YJV22 and YJV23 against the specified construction.",
+    excerpt: "Follow one feeder from an exposed tray through a wet duct to an indoor electrical room.",
+  },
+  {
+    slug: "cable-type-routine-sample-tests",
+    markdownSection: "Standards & Specification Guides",
+    tags: ["Buyer Guide", "Quality & Testing"],
+    title: "Cable Type Tests, Routine Tests and Sample Tests — A Buyer’s Guide",
+    metaTitle: "Cable Type Tests vs Routine Tests and Sample Tests",
+    description: "Check a GB/T cable test report against an IEC purchase order and trace a tested manufacturing length to two delivery drums.",
+    excerpt: "Check which design a report covers and trace a tested cable length to its delivery drums.",
+  },
+];
 
 export const buyerGuides: BuyerGuide[] = [
   {
@@ -172,6 +248,7 @@ export const buyerGuides: BuyerGuide[] = [
       "Compare AWG nominal conductor areas with metric building-wire sizes and learn what must be checked before an AWG specification is replaced by a metric product.",
     tags: ["Buyer Guide", "Building Wire", "AWG / MM²"],
   },
+  ...markdownGuides.map((guide) => ({ ...guide, shortTitle: guide.title })),
 ];
 
 export function getBuyerGuide(slug: string): BuyerGuide | undefined {

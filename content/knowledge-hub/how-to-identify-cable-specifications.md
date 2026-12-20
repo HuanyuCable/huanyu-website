@@ -85,6 +85,28 @@ A safe comparison needs a side-by-side check of conductor class, insulation mate
 
 If the original model code is unclear, request the **original datasheet or standard clause** rather than forcing a translation into a familiar domestic model.
 
+### Chinese model references
+
+[Find regional cable designations](https://www.huanyucable.com/resources/how-to-identify-cable-specifications#regional-cable-designations)
+
+Keep the requested Chinese model exactly as printed. The voltage beside **YJV22** determines which construction details to check.
+
+- **YJV22 · 0.6/1 kV** — Check the [low-voltage steel tape construction](https://www.huanyucable.com/products/low-voltage-armoured-power-cables#sta), including tape layers, bedding and outer sheath.
+- **YJV22 · 8.7/15 kV** — Review the [medium-voltage screen and armour layers](https://www.huanyucable.com/products/medium-voltage-xlpe-power-cables#cable-construction). Include the metallic screen material and cross-section if specified.
+- **Voltage missing** — Ask for the original schedule, cable marking or datasheet before choosing a voltage class. Keep the model unchanged.
+
+For a confirmed low-voltage unarmoured XLPE circuit, see the [YJV and YJLV model references](https://www.huanyucable.com/products/low-voltage-xlpe-power-cables#model-family) and confirm whether the conductor is copper or aluminium.
+
+### Regional cable designations
+
+If you have only a code, send it with the table heading or a photo of the marking. These examples come from individual manufacturers. Check the project specification before comparing designs.
+
+- **Vietnam · CXV, CXV/DSTA and CXV/DATA** — For low-voltage projects, review [unarmoured XLPE cables](https://www.huanyucable.com/products/low-voltage-xlpe-power-cables#model-family) if no armour is required. For multicore CXV/DSTA, check the [steel tape armour requirements](https://www.huanyucable.com/products/low-voltage-armoured-power-cables#sta). For CXV/DATA, include the tape material and core count in your enquiry. Compare [CADIVI’s CXV](https://cadivi.vn/vn/cxv-0-6/1-kv.html) with its [tape-armoured examples](https://cadivi.vn/en/cxv/data-0-6/1-kv.html). The multicore DSTA example uses steel tape and the single-core DATA example uses aluminium tape.
+- **Indonesia · N2XBY and N2XRGbY** — For N2XBY, check the rated voltage, core count and tape material. For N2XRGbY, ask whether the wires are round or flat and request their dimensions. See [SUPREME’s armour descriptions](https://www.sucaco.com/armour%20cable.html). For confirmed low-voltage multicore requirements, [compare steel tape and steel wire armour](https://www.huanyucable.com/products/low-voltage-armoured-power-cables#sta).
+- **European examples · N2XY and N2XSY** — Check the full code and voltage. HELUKABEL lists [N2XY](https://assets-cdn.helukabel.com/suppliers/Helukabel/documents/db/HELUKABEL_M32850_EN_GB.pdf#page=1) as a 0.6/1 kV cable and [N2XSY](https://assets-cdn.helukabel.com/suppliers/Helukabel/documents/db/HELUKABEL_M32400_EN_GB.pdf#page=1) as a screened medium-voltage cable. The N2XSY example uses copper, while [NA2XSY](https://assets-cdn.helukabel.com/suppliers/Helukabel/documents/db/HELUKABEL_M32440_EN_GB.pdf#page=1) uses aluminium. Review the [low-voltage XLPE family](https://www.huanyucable.com/products/low-voltage-xlpe-power-cables#model-family) or the [medium-voltage screen requirements](https://www.huanyucable.com/products/medium-voltage-xlpe-power-cables#cable-construction) as appropriate.
+
+For [HELUKABEL’s N2XH](https://assets-cdn.helukabel.com/suppliers/Helukabel/documents/db/1DB_53558_en.pdf#page=1), confirm the [required fire tests](https://www.huanyucable.com/products/lszh-fire-safe-cables#performance-types) separately. A halogen-free material description alone does not establish circuit integrity during a fire.
+
 ### Before converting a brief enquiry into a quotation
 
 **Confirmed / proposed / unknown** should be displayed as three different statuses. A supplier can prepare a **budgetary or conditional offer** for a proposed construction, but the buyer must not mistake that offer for engineering-approved equivalence or a final specification. If the client has no drawing, begin with the application and voltage rather than inventing a cable designation.

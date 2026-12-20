@@ -5,3 +5,19 @@
 .knowledgeGrid :global(article > .text-link) { padding-top: 10px; }
 @media (max-width: 760px) { .knowledgeGrid > article { min-height: 425px; padding: 27px 25px; } }
 
+.guideTarget { scroll-margin-top: 116px; }
+.coreSize { white-space: nowrap; }
+.rfqTemplate {
+  max-width: 100%;
+  margin: 16px 0 32px;
+  padding: clamp(16px, 3vw, 28px);
+  background: #eff5f8;
+  border-left: 3px solid var(--blue);
+  color: var(--navy);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  font: inherit;
+  line-height: 1.75;
+  user-select: all;
+}
+

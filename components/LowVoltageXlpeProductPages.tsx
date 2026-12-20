@@ -3,6 +3,8 @@ import Link from "next/link";
 import { InquiryForm } from "@/components/InquiryForm";
 import { TrackedLink } from "@/components/TrackedLink";
 import { site } from "@/lib/site";
+import type { ReactNode } from "react";
+import guide from "./PowerCableSelection.module.css";
 
 const yjv22Images = {
   hero: "/images/products/low-voltage-xlpe/yjv22-yjv23-hero.png",
@@ -17,7 +19,9 @@ const familyImages = {
   yjlv22: "/images/products/low-voltage-xlpe/yjlv22-armoured-aluminium-closeup.png",
 };
 
-const yjv22Specs = [
+type Specification = [label: string, value: ReactNode];
+
+const yjv22Specs: Specification[] = [
   ["Rated Voltage", "0.6/1 kV"],
   ["Conductor", "Copper"],
   ["Insulation", "XLPE"],
@@ -31,7 +35,7 @@ const yjv22Specs = [
   ["Installation", "Indoor, outdoor, tunnel, cable trench, duct and underground fixed installation"],
 ];
 
-const familySpecs = [
+const familySpecs: Specification[] = [
   ["Rated Voltage", "0.6/1 kV"],
   ["Conductor", "Copper or aluminium, solid or stranded depending on size and standard requirement"],
   ["Insulation", "XLPE"],
@@ -41,7 +45,7 @@ const familySpecs = [
   ["Cross-sectional Area", "Typical examples include 2 × 4 mm², 3 × 25 + 1 × 16 mm², 3 × 70 + 1 × 35 mm², 4 × 50 mm² and 5 × 120 mm². Additional sizes can be reviewed against the project requirement."],
   ["Standards", "GB/T 12706.1, IEC 60502-1, IEC 60228"],
   ["Installation", "Indoor, outdoor, cable trench, duct, tunnel and underground fixed installation depending on cable structure"],
-  ["Optional Variants", "Flame retardant, LSZH or fire-resistant variants can be introduced separately under related product pages"],
+  ["Optional Variants", <>For flame-retardant, LSZH or fire-resistant variants, <Link className={guide.inlineLink} href="/products/lszh-fire-safe-cables#performance-types">check the material and fire test requirements</Link>.</>],
 ];
 
 const constructionItems = [
@@ -70,6 +74,7 @@ function ProductHero({
   title,
   description,
   badges,
+  schedule,
   image,
   imageAlt,
   primaryHref,
@@ -81,7 +86,8 @@ function ProductHero({
   eyebrow: string;
   title: string;
   description: string;
-  badges: string[];
+  badges?: string[];
+  schedule?: { question: string; example: ReactNode };
   image: string;
   imageAlt: string;
   primaryHref: string;
@@ -91,35 +97,50 @@ function ProductHero({
   productSlug: string;
 }) {
   return (
-    <section className="product-detail-hero xlpe-product-hero">
-      <div className="container product-detail-grid">
+    <section className={`product-detail-hero xlpe-product-hero${schedule ? " " + guide.hero : ""}`}>
+      <div className={`container product-detail-grid${schedule ? " " + guide.heroGrid : ""}`}>
         <div>
           <Link className="back-link" href="/products">Back to all products</Link>
           <span className="eyebrow light">{eyebrow}</span>
           <h1>{title}</h1>
-          <p>{description}</p>
-          <div className="xlpe-hero-badges">
-            {badges.map((badge) => (
-              <span key={badge}>{badge}</span>
-            ))}
-          </div>
+          {schedule ? (
+            <>
+              <p>{schedule.question}</p>
+              <p className={guide.example}><strong>RFQ example</strong> {schedule.example}</p>
+            </>
+          ) : (
+            <>
+              <p>{description}</p>
+              <div className="xlpe-hero-badges">
+                {badges?.map((badge) => <span key={badge}>{badge}</span>)}
+              </div>
+            </>
+          )}
           <div className="hero-actions">
             <Link className="button" href={primaryHref} data-ga-event={primaryHref === "#inquiry" ? "rfq_click" : undefined} data-ga-cta-location={primaryHref === "#inquiry" ? "product_hero" : undefined} data-ga-product-slug={primaryHref === "#inquiry" ? productSlug : undefined}>{primaryLabel}</Link>
             <Link className="button button-ghost" href={secondaryHref} data-ga-event={secondaryHref === "#inquiry" ? "rfq_click" : undefined} data-ga-cta-location={secondaryHref === "#inquiry" ? "product_hero" : undefined} data-ga-product-slug={secondaryHref === "#inquiry" ? productSlug : undefined}>{secondaryLabel}</Link>
           </div>
+          {schedule && <p className={guide.scope}>{description}</p>}
         </div>
-        <div>
-          <div className="product-detail-image xlpe-hero-image">
-            <Image src={image} alt={imageAlt} width={1200} height={900} sizes="(max-width: 980px) 100vw, 45vw" priority />
+        {schedule ? (
+          <figure className={guide.photo}>
+            <Image src={image} alt={imageAlt} width={1254} height={1254} sizes="(max-width: 560px) 95vw, 520px" priority />
+            <figcaption>YJV, YJY and YJLV are shown alongside the steel tape armoured YJLV22. The RFQ example is separate.</figcaption>
+          </figure>
+        ) : (
+          <div>
+            <div className="product-detail-image xlpe-hero-image">
+              <Image src={image} alt={imageAlt} width={1200} height={900} sizes="(max-width: 980px) 100vw, 45vw" priority />
+            </div>
+            <p className="product-image-note">Representative product image for structure and quotation discussion. Final construction is confirmed against the applicable specification before quotation.</p>
           </div>
-          <p className="product-image-note">Representative product image for structure and quotation discussion. Final construction is confirmed against the applicable specification before quotation.</p>
-        </div>
+        )}
       </div>
     </section>
   );
 }
 
-function SpecTable({ rows }: { rows: string[][] }) {
+function SpecTable({ rows }: { rows: Specification[] }) {
   return (
     <div className="spec-table xlpe-spec-table">
       {rows.map(([label, value]) => (
@@ -146,13 +167,14 @@ function ApplicationCards({ applications }: { applications: string[][] }) {
   );
 }
 
-function InquirySection() {
+function InquirySection({ children }: { children?: ReactNode }) {
   return (
-    <section className="section quote-section" id="inquiry">
+    <section className={`section quote-section${children ? " " + guide.inquiry : ""}`} id="inquiry">
       <div className="container quote-grid">
         <div>
           <span className="eyebrow light">Quotation review</span>
-          <h2>Send the model, size and project requirement for review.</h2>
+          <h2>{children ? "Send your LV cable list" : "Send the model, size and project requirement for review."}</h2>
+          {children}
           <p>Huanyu Cable will confirm available construction, standard, quantity and document requirements before quotation.</p>
         </div>
         <InquiryForm compact />
@@ -296,120 +318,84 @@ export function Yjv22Yjv23ProductPage() {
 }
 
 export function LowVoltageXlpeFamilyProductPage() {
-  const modelCards = [
-    ["YJV", "Copper / Unarmoured", "XLPE insulated PVC sheathed power cable with copper conductor for fixed installation in buildings, industrial plants and power distribution systems."],
-    ["YJY", "Copper / Unarmoured", "XLPE insulated PE sheathed power cable with copper conductor, typically chosen when better sheath durability or moisture resistance is desired."],
-    ["YJLV", "Aluminium / Unarmoured", "Aluminium conductor XLPE insulated PVC sheathed power cable, used as a cost-effective alternative in fixed low-voltage power distribution projects."],
-    ["YJLV22", "Aluminium / Armoured", "Aluminium conductor XLPE insulated steel tape armoured PVC sheathed power cable for fixed installations requiring additional mechanical protection."],
+  const models = [
+    ["YJV", "Copper · PVC sheath", "3 × 70 mm² + 1 × 35 mm²"],
+    ["YJY", "Copper · PE sheath", "4 × 50 mm²"],
+    ["YJLV", "Aluminium · PVC sheath", "4 × 95 mm²"],
   ];
 
   return (
     <>
       <ProductHero
-        eyebrow="Low Voltage XLPE Power Cables"
+        eyebrow="Conductor, core sizes and sheath"
         title="Low Voltage XLPE Power Cables – 0.6/1 kV"
         description="Huanyu Cable manufactures 0.6/1 kV low voltage XLPE power cables in China, with copper or aluminium conductors and PVC or PE sheath options for distributors, EPC contractors and project buyers. Construction, testing and documentation are reviewed against IEC 60502-1, applicable GB/T requirements or the confirmed project specification before quotation."
-        badges={["Copper / Aluminium", "PVC / PE Sheath", "IEC 60502-1"]}
+        schedule={{
+          question: "Does your schedule specify Cu/XLPE/PVC or Al/XLPE/PVC? Check the conductor material, rated voltage, core sizes and outer sheath before requesting a quote.",
+          example: <><span>0.6/1 kV</span> · <span>4 × 95 mm²</span> · <span>Cu/XLPE/PVC</span></>,
+        }}
         image={familyImages.hero}
         imageAlt="YJV, YJY, YJLV and YJLV22 low-voltage XLPE power cable family"
-        primaryHref="#model-family"
-        primaryLabel="View Model Family"
-        secondaryHref="#inquiry"
-        secondaryLabel="Request Quote"
+        primaryHref="#inquiry"
+        primaryLabel="Send your LV cable list"
+        secondaryHref="#model-family"
+        secondaryLabel="View Chinese model references"
         productSlug="low-voltage-xlpe-power-cables"
       />
 
-      <section className="section">
-        <div className="container xlpe-positioning">
-          <span className="eyebrow">Product Scope</span>
-          <h2>General Low-Voltage XLPE Cable Families</h2>
-          <p className="lead">
-            Low-voltage XLPE insulated power cables for fixed distribution systems, including copper or aluminium conductor options and PVC or PE sheath constructions. Armoured variants are reviewed according to installation conditions and project specifications. For dedicated steel tape or steel wire armoured constructions, view <Link href="/products/low-voltage-armoured-power-cables">Armoured LV Power Cables</Link>.
-          </p>
-          <div className="review-note">
-            For quotation, please confirm the voltage rating (0.6/1 kV or 1.8/3 kV), conductor material, core arrangement, cross-section, sheath, armour requirement and installation route. Applicable IEC 60502-1, GB/T or project-specific requirements, together with required tests and delivery documents, are reviewed before the final cable construction is confirmed. <TrackedLink className="text-link" href={`mailto:${site.email}`} eventName="email_click" eventParameters={{ product_slug: "low-voltage-xlpe-power-cables" }}>Email BOQ / Specs <span>-&gt;</span></TrackedLink>
-            <p>For a practical armour comparison, read the <Link href="/resources/sta-vs-swa-armoured-cable-guide">STA vs SWA armoured cable selection guide</Link>.</p>
-            <p>Preparing a 0.6/1 kV enquiry? Review the <Link className="xlpe-rfq-link" href="/resources/low-voltage-xlpe-cable-rfq-checklist">Low Voltage XLPE Cable RFQ Checklist</Link>.</p>
+      <section className={`section ${guide.selection}`} id="lv-schedule">
+        <div className="container">
+          <span className="eyebrow">Conductor and insulation</span>
+          <h2>How to read your LV cable schedule</h2>
+          <dl className={guide.materials}>
+            <div><dt>Cu/XLPE/PVC</dt><dd>Copper conductor, XLPE insulation and PVC outer sheath.</dd></div>
+            <div><dt>Al/XLPE/PVC</dt><dd>Aluminium conductor, XLPE insulation and PVC outer sheath.</dd></div>
+          </dl>
+          <div className={guide.catalogue}>
+            <p><strong>CXV (Vietnam) and N2XY (Europe)</strong> — Both catalogue examples use copper conductors, XLPE insulation and a PVC outer sheath. Confirm the rated voltage and check whether the project requires armour.</p>
+            <p><strong>CXV/DSTA</strong> — In this Vietnamese example, DSTA indicates <Link href="/products/low-voltage-armoured-power-cables#sta">steel tape armour</Link>. If your schedule specifies SWA, check the <Link href="/products/low-voltage-armoured-power-cables#swa">steel wire armour</Link> requirements.</p>
+            <small>Catalogue examples from CADIVI (CXV, CXV/DSTA) and HELUKABEL (N2XY).</small>
+          </div>
+          <div className={guide.cores}>
+            <h3>Are all the cores the same size?</h3>
+            <dl>
+              <div><dt>4 × 95 mm²</dt><dd>Four cores, each with a cross-sectional area of 95 mm².</dd></div>
+              <div><dt>3 × 95 <strong>+ 1 × 50</strong> mm²</dt><dd>Three 95 mm² cores and one 50 mm² core. Please confirm the function of the smaller core.</dd></div>
+            </dl>
+            <p>Keep any N, PE or PEN marking as printed. PE on a core identifies a protective conductor. In a sheath description, PE means polyethylene.</p>
+          </div>
+          <div className={guide.routes}>
+            <a href="#inquiry">Send your LV cable list</a>
+            <Link href="/resources/sta-vs-swa-armoured-cable-guide">Compare steel tape and steel wire armour</Link>
           </div>
         </div>
       </section>
 
-      <section className="section section-muted" id="model-family">
+      <section className={`section section-muted ${guide.target}`} id="model-family">
         <div className="container">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">Model Family / Common Chinese Model References</span>
-              <h2>YJV, YJY, YJLV and YJLV22 reference families</h2>
-            </div>
-          </div>
-          <div className="xlpe-model-grid">
-            {modelCards.map(([model, label, text]) => (
-              <article key={model}>
-                <span>{label}</span>
-                <h3>{model}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section product-detail-section">
-        <div className="container">
-          <div className="product-section-intro">
-            <span className="eyebrow">Common Chinese Model References</span>
-            <h2>Common Low-Voltage XLPE Cable Types</h2>
-          </div>
+          <span className="eyebrow">Chinese model references</span>
+          <h2>Which construction does the model describe?</h2>
           <div className="product-section-grid product-section-grid-wide">
             <div className="product-section-main">
-            <div className="xlpe-table-wrap">
-              <table className="xlpe-table">
-                <thead>
-                  <tr>
-                    <th>Chinese Type</th>
-                    <th>Recommended English Name</th>
-                    <th>Typical Structure</th>
-                    <th>Typical Application</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>YJV</td>
-                    <td>Cu Conductor XLPE Insulated PVC Sheathed Power Cable</td>
-                    <td>Copper conductor / XLPE insulation / filler / outer sheath</td>
-                    <td>General low-voltage distribution projects</td>
-                  </tr>
-                  <tr>
-                    <td>YJY</td>
-                    <td>Cu Conductor XLPE Insulated PE Sheathed Power Cable</td>
-                    <td>Copper conductor / XLPE insulation / filler / PE outer sheath</td>
-                    <td>Low-voltage projects requiring PE sheath construction</td>
-                  </tr>
-                  <tr>
-                    <td>YJLV</td>
-                    <td>Al Conductor XLPE Insulated PVC Sheathed Power Cable</td>
-                    <td>Aluminium conductor / XLPE insulation / filler / outer sheath</td>
-                    <td>Project-reviewed aluminium conductor option</td>
-                  </tr>
-                  <tr>
-                    <td>YJLV22</td>
-                    <td>Al Conductor XLPE Insulated Steel Tape Armoured PVC Sheathed Power Cable</td>
-                    <td>Al conductor / XLPE insulation / filler / inner sheath / steel tape armour / outer sheath</td>
-                    <td>Fixed installations requiring additional mechanical protection</td>
-                  </tr>
-                </tbody>
-              </table>
+              <p>Confirm that the cable is unarmoured before comparing YJV, YJY and YJLV. An underground route or a missing armour code leaves that question open.</p>
+              <dl className={guide.models}>
+                {models.map(([model, build, size]) => (
+                  <div key={model}><dt>{model}</dt><dd>{build}</dd><dd>{size}</dd></div>
+                ))}
+              </dl>
+              <p>The photo shows the three unarmoured cable types. The <span className={guide.unit}>0.6/1 kV</span> sizes in the table are separate examples. Other sizes can be reviewed on request.</p>
+              <p><strong>YJLV22</strong> uses an aluminium conductor, XLPE insulation, steel tape armour and a PVC outer sheath. If your schedule lists only <span className={guide.unit}>0.6/1 kV</span> and <span className={guide.unit}>3 × 120 mm²</span> <span className={guide.unit}>+ 1 × 70 mm²</span>, confirm the conductor material and whether armour is required. If steel tape is specified, <Link className={guide.inlineLink} href="/products/low-voltage-armoured-power-cables#sta">check the steel tape construction</Link>.</p>
+              <p>Fillers and inner coverings depend on the core arrangement and armour design.</p>
             </div>
+            <aside className={`product-section-visuals xlpe-image-stack ${guide.modelPhoto}`}>
+              <Image src={familyImages.unarmoured} alt="YJV, YJY and YJLV unarmoured XLPE cable comparison" width={1254} height={1254} sizes="(max-width: 560px) 95vw, 520px" />
+            </aside>
           </div>
-          <aside className="product-section-visuals xlpe-image-stack product-compact-stack">
-            <Image src={familyImages.hero} alt="Low-voltage XLPE cable family product overview" width={1200} height={900} sizes="(max-width: 980px) 100vw, 46vw" />
-            <Image src={familyImages.unarmoured} alt="YJV, YJY and YJLV unarmoured XLPE cable comparison" width={1200} height={900} sizes="(max-width: 980px) 100vw, 46vw" />
-          </aside>
-          </div>
+          <p className={guide.familyNote}>These low-voltage XLPE cables are used for fixed installation and power distribution. The examples above show three unarmoured designs (YJV, YJY and YJLV) and one steel tape armoured design (YJLV22). Confirm the conductor, sheath and armour requirements against your project specification.</p>
         </div>
       </section>
 
-      <section className="section section-muted product-detail-section" id="specifications">
+      <section className={`section product-detail-section ${guide.target}`} id="specifications">
         <div className="container">
           <div className="product-section-intro">
             <span className="eyebrow">Key technical parameters</span>
@@ -417,26 +403,26 @@ export function LowVoltageXlpeFamilyProductPage() {
           </div>
           <div className="product-section-grid">
             <div className="product-section-main">
-            <SpecTable rows={familySpecs} />
-            <h3>RFQ Essentials</h3>
-            <ul className="detail-list">
-              <li>Voltage rating: 0.6/1 kV or 1.8/3 kV</li>
-              <li>Copper or aluminium conductor</li>
-              <li>Number of cores and cross-section</li>
-              <li>Unarmoured or project-specified armour requirement</li>
-              <li>PVC or PE outer sheath</li>
-              <li>Required cable length and packing</li>
-              <li>Applicable standard, required tests and delivery documents</li>
-            </ul>
-            <div className="review-note">
-              Testing and document requirements can be reviewed according to the confirmed project specification.
+              <SpecTable rows={familySpecs} />
+              <h3>RFQ Essentials</h3>
+              <ul className="detail-list">
+                <li>Voltage rating: 0.6/1 kV or 1.8/3 kV. For 1.8/3 kV, please include the full construction and project specification for review.</li>
+                <li>Copper or aluminium conductor</li>
+                <li>Number of cores and cross-section</li>
+                <li>Unarmoured or project-specified armour requirement</li>
+                <li>PVC or PE outer sheath</li>
+                <li>Required cable length and packing</li>
+                <li>Applicable standard, required tests and delivery documents</li>
+              </ul>
+              <div className="review-note">
+                Testing and document requirements can be reviewed according to the confirmed project specification. <Link className="related-guide-link" href="/resources/low-voltage-xlpe-cable-rfq-checklist#lv-rfq-template">Use the low-voltage RFQ template</Link>.
+              </div>
             </div>
-          </div>
-          <aside className="product-section-visuals">
-          <figure className="xlpe-feature-image product-compact-feature">
-            <Image src={familyImages.yjlv22} alt="YJLV22 armoured aluminium low-voltage XLPE power cable" width={1200} height={900} sizes="(max-width: 980px) 100vw, 34vw" />
-          </figure>
-          </aside>
+            <aside className="product-section-visuals">
+              <figure className="xlpe-feature-image product-compact-feature">
+                <Image src={familyImages.yjlv22} alt="YJLV22 armoured aluminium low-voltage XLPE power cable" width={1254} height={1254} sizes="(max-width: 980px) 100vw, 34vw" />
+              </figure>
+            </aside>
           </div>
         </div>
       </section>
@@ -454,6 +440,7 @@ export function LowVoltageXlpeFamilyProductPage() {
           <p>
             No. Electrical insulation surrounds each conductor, while the outer sheath encloses and protects the cable assembly. For example, YJV uses XLPE insulation with a PVC outer sheath, whereas YJY uses XLPE insulation with a PE outer sheath. A PVC outer sheath does not make an XLPE-insulated cable a PVC-insulated cable.
           </p>
+          <p>If a line under XLPE cables reads Cu/PVC/PVC, please confirm whether the insulation should be PVC or XLPE.</p>
 
           <h3>Can I request a quotation without a complete cable specification?</h3>
           <p>
@@ -463,29 +450,6 @@ export function LowVoltageXlpeFamilyProductPage() {
             Our team can review your intended application or available project documents and help identify the missing details. If enough information is available, preliminary budget guidance may be possible based on clearly stated assumptions. An accurate specification-based quotation requires confirmation of the cable construction, applicable requirements, quantity and delivery terms.
           </p>
           <p>If available, please share your BOQ, cable schedule or technical specification for review.</p>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container xlpe-overview-grid">
-          <article className="xlpe-info-card">
-            <span className="eyebrow">Product Overview</span>
-            <h2>Low-voltage XLPE insulated power cables for fixed installation</h2>
-            <p>
-              YJV, YJY, YJLV and YJLV22 are low-voltage XLPE insulated power cables for fixed installation and power distribution. They are available in copper and aluminium conductor options, with PVC or PE sheath options, and can be supplied in both unarmoured and steel tape armoured structures according to project requirements.
-            </p>
-          </article>
-          <article className="xlpe-info-card">
-            <span className="eyebrow">Representative configurations</span>
-            <h2>Typical examples for quotation discussion</h2>
-            <ul className="xlpe-configuration-list">
-              <li>YJV 0.6/1 kV 3 × 70 mm² + 1 × 35 mm²</li>
-              <li>YJY 0.6/1 kV 4 × 50 mm²</li>
-              <li>YJLV 0.6/1 kV 4 × 95 mm²</li>
-              <li>YJLV22 0.6/1 kV 3 × 120 mm² + 1 × 70 mm²</li>
-              <li>Other sizes can be reviewed upon request</li>
-            </ul>
-          </article>
         </div>
       </section>
 
@@ -501,7 +465,11 @@ export function LowVoltageXlpeFamilyProductPage() {
         </div>
       </section>
 
-      <InquirySection />
+      <InquirySection>
+        <p>Have only the operating voltage and conductor size? Send them as written, together with the required length and destination.</p>
+        <p>Paste the key specification line here. Keep your message under 5,000 characters. For longer schedules or attachments, email the original file.</p>
+        <TrackedLink href={`mailto:${site.email}`} eventName="email_click" eventParameters={{ product_slug: "low-voltage-xlpe-power-cables" }}>{site.email}</TrackedLink>
+      </InquirySection>
     </>
   );
 }

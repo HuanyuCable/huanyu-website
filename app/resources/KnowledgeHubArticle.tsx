@@ -28,6 +28,8 @@ const tocItems: Record<string, TocItem[]> = {
     { label: "Cable families", heading: "2. The same 10 mm² can belong to different cable families" },
     { label: "RFQ parameters", heading: "4. Eight parameters that identify most cable RFQs" },
     { label: "Markings and model codes", heading: "5. What a cable marking can tell you — and what it cannot" },
+    { label: "Chinese model references", heading: "Chinese model references" },
+    { label: "Regional cable designations", heading: "Regional cable designations" },
     { label: "Known or proposed", heading: "Before converting a brief enquiry into a quotation" },
     { label: "Incomplete requests", heading: "8. Three common incomplete requests, rewritten" },
     { label: "Checklist and RFQ", heading: "9. An RFQ checklist your engineering team can complete" },
@@ -72,7 +74,7 @@ function inline(text: string): ReactNode[] {
         ? <Link key={key} href={url.pathname + url.search + url.hash}>{match[1]}</Link>
         : <a key={key} href={url.toString()} target="_blank" rel="noopener noreferrer">{match[1]}</a>);
     } else if (match[3]) {
-      result.push(<strong key={key}>{match[3]}</strong>);
+      result.push(<strong key={key}>{match[3].includes("](") ? inline(match[3]) : match[3]}</strong>);
     } else if (match[4]) {
       result.push(<code key={key}>{match[4]}</code>);
     } else if (match[5]) {
@@ -156,7 +158,7 @@ function isTakeaway(text: string): boolean {
 }
 
 export function KnowledgeHubArticle({ guide }: { guide: BuyerGuide }) {
-  const filename = sourceFiles[guide.slug];
+  const filename = guide.markdownSection ? `${guide.slug}.md` : sourceFiles[guide.slug];
   if (!filename) throw new Error("Unknown Knowledge Hub article: " + guide.slug);
   const source = readFileSync(join(process.cwd(), "content", "knowledge-hub", filename), "utf8");
   const { title, blocks } = parseMarkdown(source);
@@ -164,7 +166,10 @@ export function KnowledgeHubArticle({ guide }: { guide: BuyerGuide }) {
   const headings = blocks.filter((block): block is Extract<Block, { kind: "heading" }> => block.kind === "heading");
   const ids = headings.map((heading) => headingId(heading.text));
   if (new Set(ids).size !== ids.length) throw new Error("Duplicate Knowledge Hub heading anchor: " + guide.slug);
-  const toc = tocItems[guide.slug];
+  const lead = guide.markdownSection && blocks[0]?.kind === "paragraph" ? blocks[0] : null;
+  const toc = guide.markdownSection
+    ? headings.filter(({ level }) => level === 2).map(({ text }) => ({ label: text, heading: text }))
+    : tocItems[guide.slug];
   if (!toc || toc.some((item) => !headings.some((heading) => heading.text === item.heading))) {
     throw new Error("Knowledge Hub table of contents target is missing: " + guide.slug);
   }
@@ -202,7 +207,7 @@ export function KnowledgeHubArticle({ guide }: { guide: BuyerGuide }) {
   }
   let section = "";
   return (
-    <article className={"buyer-guide " + styles.article}>
+    <article className={"buyer-guide " + styles.article + (guide.markdownSection ? " " + styles.scheduleGuide : "")}>
       <section className="page-hero page-hero-resources buyer-guide-hero" style={{
         backgroundImage: 'linear-gradient(115deg, rgba(4, 20, 33, 0.93), rgba(8, 58, 87, 0.72)), url("/images/site/heroes/resources-hero-manufacturing-development-v2.webp")',
         backgroundPosition: "center 50%", backgroundSize: "cover", backgroundRepeat: "no-repeat",
@@ -211,7 +216,7 @@ export function KnowledgeHubArticle({ guide }: { guide: BuyerGuide }) {
           <Link className="back-link" href="/resources">Back to Resources</Link>
           <span className="eyebrow light">Buyer Guide</span>
           <h1>{title}</h1>
-          <p>{guide.description}</p>
+          <p>{lead ? richText(lead.text) : guide.description}</p>
         </div>
       </section>
       <section className="section">
@@ -219,7 +224,7 @@ export function KnowledgeHubArticle({ guide }: { guide: BuyerGuide }) {
           <div className={"buyer-guide-body " + styles.body}>
             {blocks.map((block, index) => {
               const key = String(index) + "-" + block.kind;
-              if (groupedTail.has(index)) return null;
+              if (block === lead || groupedTail.has(index)) return null;
               const group = groups.get(index);
               if (group?.kind === "mistake") {
                 const [heading, reason, better, note] = group.parts;
@@ -303,7 +308,20 @@ export function KnowledgeHubArticle({ guide }: { guide: BuyerGuide }) {
                 <div className="buyer-guide-table-wrap">
                   <table className={"buyer-guide-table " + styles.table}>
                     <thead><tr>{block.rows[0]?.map((cell, cellIndex) => <th scope="col" key={cellIndex}>{richText(cell)}</th>)}</tr></thead>
-                    <tbody>{block.rows.slice(1).map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => <td key={cellIndex}>{richText(cell)}</td>)}</tr>)}</tbody>
+                    <tbody>
+                      {block.rows.slice(1).map((row, rowIndex) => (
+                        <tr key={rowIndex}>
+                          {row.map((cell, cellIndex) => (
+                            <td key={cellIndex}>
+                              {guide.markdownSection && (
+                                <span aria-hidden="true" className={styles.fieldLabel} data-label={block.rows[0][cellIndex]} />
+                              )}
+                              {richText(cell)}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
                   </table>
                 </div>
               </div>;
@@ -312,6 +330,8 @@ export function KnowledgeHubArticle({ guide }: { guide: BuyerGuide }) {
               const isRelated = section.startsWith("related huanyu cable");
               const isChecklist = /checklist/.test(section) || (guide.slug === "shielded-vs-unshielded-control-instrumentation-cables" && section.startsWith("5. core, pair"));
               const isDimension = guide.slug === "how-to-identify-cable-specifications" && section.startsWith("1. first check what the dimension");
+              const isCodeIndex = guide.slug === "how-to-identify-cable-specifications" &&
+                (section === "chinese model references" || section === "regional cable designations");
               const ListTag = block.ordered ? "ol" : "ul";
               if (isSources && guide.slug === "cable-standards-vs-certifications") {
                 if (block.items.length !== 14) throw new Error("K01 authoritative source count has changed: " + section + " " + block.items.length);
@@ -329,7 +349,7 @@ export function KnowledgeHubArticle({ guide }: { guide: BuyerGuide }) {
                   </section>)}
                 </div>;
               }
-              return <ListTag className={[styles.list, isSources ? styles.sources : "", isRelated ? styles.related : "", isChecklist ? styles.checklist : "", isDimension ? styles.dimensions : ""].join(" ")} key={key}>
+              return <ListTag className={[styles.list, isCodeIndex ? styles.codeIndex : "", isSources ? styles.sources : "", isRelated ? styles.related : "", isChecklist ? styles.checklist : "", isDimension ? styles.dimensions : ""].join(" ")} key={key}>
                 {block.items.map((item, itemIndex) => {
                   if (guide.slug === "shielded-vs-unshielded-control-instrumentation-cables" &&
                       section.startsWith("8. when the buyer") && item.startsWith("Does the original schedule")) {

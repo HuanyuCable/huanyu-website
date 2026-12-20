@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { InquiryForm } from "@/components/InquiryForm";
+import { TrackedLink } from "@/components/TrackedLink";
+import { site } from "@/lib/site";
+import guide from "./PowerCableSelection.module.css";
 
 const lszhImages = {
   hero: "/images/products/final-refined/lszh-detail-hero-clean.webp",
@@ -12,21 +15,9 @@ const lszhImages = {
 };
 
 const requirementTypes = [
-  [
-    "LSZH / LSOH cable",
-    "Low-smoke, halogen-free sheath material options help reduce smoke density and acidic gas release in occupied or smoke-sensitive spaces. LSZH is a material characteristic, not the same as fire-resistant circuit integrity.",
-    "Material and sheath requirement",
-  ],
-  [
-    "Flame-retardant cable",
-    "Flame-retardant cable designs are reviewed to limit flame spread along a cable route. Single-cable or bunched-cable test requirements depend on the project specification and confirmed cable construction.",
-    "Flame spread requirement",
-  ],
-  [
-    "Fire-resistant cable",
-    "Fire-resistant cable designs focus on maintaining circuit integrity under specified fire conditions. Fire barrier layers, mica tape or other details are confirmed according to the required test scope.",
-    "Circuit integrity requirement",
-  ],
+  ["Low smoke and halogen requirements", "Which layers must be halogen-free? Include any specified limits for smoke density and combustion gases."],
+  ["Flame retardance", "Does the specification call for a single-cable or bunched-cable flame spread test? Include the test reference and category, if specified."],
+  ["Fire resistance and circuit integrity", "How long must the circuit remain operational? Include the test method and any requirements for mechanical shock or water exposure."],
 ];
 
 const productFamilies = [
@@ -40,7 +31,7 @@ const productFamilies = [
   ],
   [
     "Fire-resistant power cables",
-    "Fire-resistant power cable options for critical circuits where circuit integrity is specified and tested by the project requirement.",
+    "For critical circuits, specify the required operating time under fire conditions and the applicable test method.",
   ],
   [
     "LSZH building wires",
@@ -57,29 +48,26 @@ const productFamilies = [
 ];
 
 const referenceRows = [
-  ["WDZ", "Low smoke zero halogen reference", "Usually indicates low-smoke, halogen-free material requirements in the Chinese model system, subject to cable construction."],
+  ["WDZ", "Halogen-free, low-smoke and flame-retardant", "Confirm the layers covered and the specified flame spread test and category."],
   ["ZR", "Flame-retardant reference", "Usually indicates flame-retardant performance requirements. Test method and flame category are confirmed by project specification."],
   ["NH", "Fire-resistant reference", "Usually indicates a fire-resistant design for circuit integrity under specified test conditions."],
-  ["WDZN", "LSZH fire-resistant reference", "A combined low-smoke, halogen-free and fire-resistant reference, confirmed against the actual cable structure."],
+  ["WDZN", "WDZ requirements with fire resistance", "Check the circuit integrity test method and duration for the specified construction."],
   ["WDZB / WDZBN", "Combined performance references", "Can indicate LSZH with flame-retardant or combined LSZH, flame-retardant and fire-resistant requirements where specified."],
 ];
 
 const structureRows = [
-  ["Conductor", "Copper or aluminum conductor according to the base cable design."],
+  ["Conductor", "Copper or aluminium conductor according to the base cable design."],
   ["Insulation", "PVC, XLPE or other confirmed insulation material depending on the product family."],
   ["Fire-resistant layer", "Applied where fire-resistant circuit integrity is required, with material and layer design confirmed by test scope."],
   ["Filling / bedding", "Used for multi-core or armoured construction where required by the cable design."],
   ["Armour", "Unarmoured, steel tape armour or steel wire armour selected according to installation requirements."],
-  ["LSZH outer sheath", "Low-smoke, halogen-free sheath material reviewed where the project requires LSZH / LSOH performance."],
+  ["LSZH outer sheath", "A low-smoke, halogen-free sheath alone does not establish whether the insulation, fillers and other layers are halogen-free."],
 ];
 
 const reviewRows = [
   ["Voltage rating", "Low voltage, building wire, control cable or project-specific medium voltage requirement."],
   ["Cable type or application", "Power cable, building wire, control cable, emergency circuit or other confirmed use case."],
-  ["Conductor material and size", "Copper or aluminum conductor, core number and cross-section."],
-  ["LSZH / LSOH requirement", "Smoke, halogen and sheath material requirements reviewed according to the project specification."],
-  ["Flame-retardant requirement", "Single-cable or bunched-cable flame spread requirement reviewed per project."],
-  ["Fire-resistant requirement", "Circuit integrity requirement, fire condition and duration reviewed only where specified and tested."],
+  ["Conductor material and size", "Copper or aluminium conductor, core count and cross-section."],
   ["Armour requirement", "Unarmoured, STA, SWA or other confirmed mechanical protection requirement."],
   ["Outer sheath", "Material, colour, marking and route environment confirmed before quotation."],
   ["Documentation scope", "Required test report, inspection, packing, marking and project document scope reviewed before supply."],
@@ -89,7 +77,7 @@ const reviewRows = [
 const applications = [
   ["Metro and railway facilities", "Cable requirements reviewed for transit stations, platforms, service routes and equipment rooms."],
   ["Hospitals and healthcare buildings", "Low-smoke or fire-resistant cable options for public building power and control routes."],
-  ["Data centers and control rooms", "Cable routes where smoke control, power continuity or technical room requirements may apply."],
+  ["Data centres and control rooms", "Cable routes where smoke control, power continuity or technical room requirements may apply."],
   ["Airports and transport hubs", "Public infrastructure routes where low-smoke or flame-retardant materials may be specified."],
   ["Shopping malls and public buildings", "Building power distribution routes with occupant safety and evacuation considerations."],
   ["Tunnels and basements", "Routes where smoke accumulation and evacuation conditions require careful cable selection."],
@@ -115,8 +103,8 @@ const faqs = [
     "They are Chinese model or performance references. Exact meaning depends on the base cable structure, material design and project testing requirements.",
   ],
   [
-    "Can you supply LSZH cables for metro, hospitals or data centers?",
-    "Project requirements for metro, healthcare, data center and public building routes can be reviewed against the required cable structure, performance and document scope.",
+    "Can you supply LSZH cables for metro, hospitals or data centres?",
+    "Project requirements for metro, healthcare, data centre and public building routes can be reviewed against the required cable structure, performance and document scope.",
   ],
   [
     "What information is needed for quotation?",
@@ -140,84 +128,60 @@ const relatedProducts = [
 export function LszhFireSafeProductPage() {
   return (
     <>
-      <section className="product-detail-hero xlpe-product-hero">
-        <div className="container product-detail-grid">
+      <section className={`product-detail-hero xlpe-product-hero ${guide.hero}`}>
+        <div className={`container product-detail-grid ${guide.heroGrid}`}>
           <div>
             <Link className="back-link" href="/products">Back to all products</Link>
-            <span className="eyebrow light">LSZH & Fire-safe Cables</span>
-            <h1>LSZH & Fire-safe Cables</h1>
-            <p>
-              Finished LSZH power cables, armoured power cables, building wires and control cables, together with fire-resistant cable designs, are reviewed against the required route, construction and project specification.
-            </p>
-            <div className="xlpe-hero-badges">
-              {["LSZH / LSOH sheath options", "Flame-retardant cable designs", "Fire-resistant circuit integrity options", "Reviewed against project specifications"].map((badge) => (
-                <span key={badge}>{badge}</span>
-              ))}
-            </div>
+            <span className="eyebrow light">Materials and fire tests</span>
+            <h1>LSZH & <span className={guide.unit}>Fire-safe</span> Cables</h1>
+            <p>Which rated voltage and fire tests does your project specify? If the circuit must keep operating during a fire, include the test method and required duration.</p>
+            <p className={guide.example}><strong>RFQ example</strong> <span>4C × 6 mm²</span> · <span>Cu/MICA/XLPE/LSHF</span></p>
             <div className="hero-actions">
-              <Link className="button" href="#inquiry" data-ga-event="rfq_click" data-ga-cta-location="product_hero" data-ga-product-slug="lszh-fire-safe-cables">Request Specification Review</Link>
-              <Link className="button button-ghost" href="#performance-types">Compare Requirements</Link>
+              <Link className="button" href="#inquiry" data-ga-event="rfq_click" data-ga-cta-location="product_hero" data-ga-product-slug="lszh-fire-safe-cables">Share fire test requirements</Link>
+              <Link className="button button-ghost" href="#performance-types">Compare fire performance</Link>
             </div>
+            <p className={guide.scope}>Finished LSZH power cables, armoured power cables, building wires and control cables, together with fire-resistant cable designs, are reviewed against the required route, construction and project specification.</p>
           </div>
-          <div>
-            <div className="product-detail-image xlpe-hero-image final-refined-hero-image">
-              <Image src={lszhImages.hero} alt="LSZH and fire-safe cable options for project review" width={1200} height={900} sizes="(max-width: 980px) 100vw, 45vw" priority />
-            </div>
-            <p className="product-image-note">Representative cable image for LSZH and fire-safe specification review. Final construction is confirmed according to project voltage, route and fire performance requirements.</p>
-          </div>
+          <figure className={`${guide.photo} ${guide.rangePhoto}`}>
+            <Image src={lszhImages.hero} alt="LSZH and fire-safe cable range" width={1200} height={900} sizes="(max-width: 560px) 95vw, 520px" priority />
+            <figcaption>Representative cable constructions. Confirm the materials and fire tests for each cable on your schedule.</figcaption>
+          </figure>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container xlpe-overview-grid">
-          <article className="xlpe-info-card">
-            <span className="eyebrow">Product positioning</span>
-            <h2>Safety requirements applied to proven cable structures</h2>
-            <p>
-              This page covers finished cable products and cable design review, not raw LSZH compound supply. LSZH and fire-safe requirements are reviewed together with the base cable design, such as low voltage power cables, medium voltage power cables, control cables and building wires.
-            </p>
-          </article>
-          <article className="xlpe-info-card">
-            <span className="eyebrow">Specification review</span>
-            <h2>Material, flame spread and circuit integrity requirements are reviewed separately</h2>
-            <p>
-              Low-smoke materials, flame-retardant performance and fire-resistant circuit integrity describe different project requirements. Huanyu Cable reviews the requested cable type, installation route, test scope and documentation before confirming availability.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section className="section section-muted" id="performance-types">
+      <section className={`section ${guide.selection}`} id="performance-types">
         <div className="container">
-          <div className="section-heading lszh-section-heading">
-            <div>
-              <span className="eyebrow">Core concepts</span>
-              <h2>Understand LSZH, flame-retardant and fire-resistant requirements</h2>
-            </div>
+          <span className="eyebrow">Reading the specification</span>
+          <h2>LSZH, flame retardance and fire resistance</h2>
+          <div className={guide.reading}>
+            <h3>What does <span>Cu/MICA/XLPE/LSHF</span> mean?</h3>
+            <p>This example specifies a copper conductor, a mica layer and XLPE insulation. LSHF and LSZH refer to low-smoke, halogen-free requirements. The marking alone does not establish how long the circuit will operate during a fire.</p>
           </div>
-          <div className="xlpe-model-grid lszh-type-grid">
-            {requirementTypes.map(([title, description, tag]) => (
-              <article key={title}>
-                <span>{tag}</span>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
+          <div className={guide.catalogue}>
+            <h3>What does N2XH tell you?</h3>
+            <p>In this European catalogue example, N2XH identifies a halogen-free power cable. Check the specified fire tests separately.</p>
+            <small>Source — HELUKABEL N2XH data sheet.</small>
+          </div>
+          <dl className={guide.fireChecks}>
+            {requirementTypes.map(([title, question]) => (
+              <div key={title}><dt>{title}</dt><dd>{question}</dd></div>
             ))}
-          </div>
-          <div className="review-note">
-            Not sure which fire-performance requirement your project specifies? <Link className="text-link related-guide-link" href="/resources/lszh-vs-flame-retardant-vs-fire-resistant-cable"><strong>Compare LSZH, Flame-Retardant &amp; Fire-Resistant Requirements</strong><span aria-hidden="true">→</span></Link>
+          </dl>
+          <div className={guide.routes}>
+            <a href="#inquiry">Share fire test requirements</a>
+            <Link className="related-guide-link" href="/resources/lszh-vs-flame-retardant-vs-fire-resistant-cable">Compare materials and fire tests</Link>
           </div>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section-muted">
         <div className="container">
           <div className="section-heading">
             <div>
               <span className="eyebrow">Product family scope</span>
               <h2>LSZH and fire-safe options across cable families</h2>
             </div>
-            <p>Representative finished cable families are shown for initial selection. Exact voltage, construction, sheath requirement and fire performance scope are confirmed by project specification.</p>
+            <p>This page covers finished cable products and cable design review, not raw LSZH compound supply. Check the base construction for <Link className={guide.inlineLink} href="/products/low-voltage-xlpe-power-cables">LV power cables</Link>, <Link className={guide.inlineLink} href="/products/building-wires-flexible-cables">building wires</Link> or <Link className={guide.inlineLink} href="/products/control-instrumentation-cables">control cables</Link> before specifying the required tests.</p>
           </div>
           <div className="xlpe-model-grid lszh-type-grid">
             {productFamilies.map(([title, text]) => (
@@ -231,7 +195,7 @@ export function LszhFireSafeProductPage() {
         </div>
       </section>
 
-      <section className="section section-muted product-detail-section">
+      <section className="section product-detail-section">
         <div className="container">
           <div className="product-section-intro">
             <span className="eyebrow">Model references</span>
@@ -240,7 +204,7 @@ export function LszhFireSafeProductPage() {
           <div className="product-section-grid product-section-grid-wide">
             <div className="product-section-main">
               <div className="xlpe-table-wrap">
-                <table className="xlpe-table lszh-model-table">
+                <table className={`xlpe-table lszh-model-table ${guide.fireTable}`}>
                   <thead>
                     <tr>
                       <th>Reference</th>
@@ -260,7 +224,7 @@ export function LszhFireSafeProductPage() {
                 </table>
               </div>
               <div className="review-note">
-                WDZ, WDZN, NH and ZR references are not universal overseas standard equivalents. They should be interpreted together with the final cable type, material design and project test requirements.
+                N2XH, LS, LSHF or MICA alone cannot establish a WDZ or WDZN designation. Confirm the construction, test category and duration separately. Ask for the test report covering the specified cable.
               </div>
             </div>
             <aside className="product-section-visuals xlpe-image-stack product-compact-stack final-refined-stack">
@@ -280,7 +244,7 @@ export function LszhFireSafeProductPage() {
           <div className="product-section-grid">
             <div className="product-section-main">
               <div className="xlpe-table-wrap">
-                <table className="xlpe-table lszh-model-table">
+                <table className={`xlpe-table lszh-model-table ${guide.fireTable}`}>
                   <thead>
                     <tr>
                       <th>Layer</th>
@@ -394,14 +358,14 @@ export function LszhFireSafeProductPage() {
         </div>
       </section>
 
-      <section className="section quote-section" id="inquiry">
+      <section className={`section quote-section ${guide.inquiry}`} id="inquiry">
         <div className="container quote-grid">
           <div>
-            <span className="eyebrow light">LSZH and fire-safe cable inquiry</span>
-            <h2>Send your LSZH or fire-safe cable requirements for specification review.</h2>
-            <p>
-              Please include voltage, cable type, conductor material, core number, cross-section, LSZH, flame-retardant or fire-resistant requirement, armour, sheath, project specification, installation route, quantity and destination.
-            </p>
+            <span className="eyebrow light">LSZH and fire-safe cable enquiry</span>
+            <h2>Share your fire test requirements</h2>
+            <p>Please include the rated voltage, cable size and any mandatory fire test references. If a test report is required, tell us which cable construction it must cover.</p>
+            <p>Paste the key specification line here. Keep your message under 5,000 characters. For longer schedules or attachments, email the original file.</p>
+            <TrackedLink href={`mailto:${site.email}`} eventName="email_click" eventParameters={{ product_slug: "lszh-fire-safe-cables" }}>{site.email}</TrackedLink>
           </div>
           <InquiryForm compact />
         </div>

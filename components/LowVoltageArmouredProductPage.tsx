@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { InquiryForm } from "@/components/InquiryForm";
 import { TrackedLink } from "@/components/TrackedLink";
 import { site } from "@/lib/site";
+import guide from "./PowerCableSelection.module.css";
 import styles from "./LowVoltageArmouredProductPage.module.css";
 
 const heroImage = "/images/products/low-voltage-xlpe/yjv22-yjv23-hero.png";
@@ -12,8 +13,8 @@ const constructionImage = "/images/products/low-voltage-armoured/HUANYU_LV_Armou
 const cableTypes = [
   ["YJV22", "STA + PVC sheath", "XLPE insulated, steel tape armoured, PVC sheathed power cable."],
   ["YJV23", "STA + PE sheath", "XLPE insulated, steel tape armoured, PE sheathed power cable."],
-  ["YJV32", "SWA + PVC sheath", "XLPE insulated, steel wire armoured, PVC sheathed power cable."],
-  ["YJV33", "SWA + PE sheath", "XLPE insulated, steel wire armoured, PE sheathed power cable."],
+  ["YJV32", "SWA + PVC sheath", "XLPE insulated, fine round steel wire armoured, PVC sheathed power cable."],
+  ["YJV33", "SWA + PE sheath", "XLPE insulated, fine round steel wire armoured, PE sheathed power cable."],
 ];
 
 const constructionRows = [
@@ -61,76 +62,76 @@ const faqs: [string, ReactNode][] = [
   ["Can copper and aluminium conductor armoured cables be supplied?", "Copper conductor cables are commonly supplied. Aluminium conductor constructions can be reviewed for suitable project requirements."],
   ["Can you review cables according to IEC 60502-1 or local project standards?", "Yes. We can review the requested cable construction, applicable standard, tests and documents against your project specification before confirming the supply proposal. A standards reference is not itself a certification claim."],
   ["Can flame-retardant, fire-resistant or LSZH versions be considered?", <>These options can be reviewed where required by the project and subject to the confirmed cable construction. For detailed low-smoke, halogen-free, flame-retardant and fire-resistant cable options, see our <Link href="/products/lszh-fire-safe-cables">LSZH &amp; Fire-safe Cables</Link> range.</>],
-  ["Can single-core AC cables use steel armour?", "Single-core AC cables require special consideration when selecting armour materials. Conventional magnetic steel armour should not be specified automatically. The circuit type and required armour construction must be confirmed before quotation."],
 ];
 
 export function LowVoltageArmouredProductPage() {
   return (
     <>
-      <section className={`product-detail-hero xlpe-product-hero ${styles.hero}`}>
-        <div className={`container product-detail-grid ${styles.heroGrid}`}>
+      <section className={`product-detail-hero xlpe-product-hero ${guide.hero}`}>
+        <div className={`container product-detail-grid ${guide.heroGrid}`}>
           <div>
-            <Link className="back-link" href="/products">Back to all products</Link>
-            <span className="eyebrow light">LOW VOLTAGE POWER CABLES</span>
+            <Link className="back-link" href="/products">← All products</Link>
+            <span className="eyebrow light">Multicore cable selection</span>
             <h1>Low Voltage Armoured Power Cables</h1>
-            <p>0.6/1kV (600/1000V) Armoured Cables for Underground Distribution, Industrial Plants &amp; Infrastructure Projects</p>
-            <p>Huanyu Cable supplies 0.6/1kV armoured power cables for importers, distributors and project buyers. Our range includes XLPE-insulated STA and SWA cables, with PVC-insulated options available for project review.</p>
-            <p>Share your cable size, quantity or BOQ for an initial quotation.</p>
+            <p>Does your cable schedule specify steel tape or steel wire armour? If it only says “armoured”, send the original line and installation details.</p>
+            <a className={guide.jump} href="#armour-comparison">Compare STA and SWA <span>4C × 95 mm² ↓</span></a>
             <div className="hero-actions">
               <Link className="button" href="#inquiry" data-ga-event="rfq_click" data-ga-cta-location="product_hero" data-ga-product-slug="low-voltage-armoured-power-cables">Request Technical Review</Link>
               <TrackedLink className="button button-ghost" href={`mailto:${site.email}`} eventName="email_click" eventParameters={{ product_slug: "low-voltage-armoured-power-cables" }}>Email BOQ / Specs</TrackedLink>
             </div>
-            <div className={`xlpe-hero-badges ${styles.heroBadges}`}>
-              {["0.6/1kV (600/1000V)", "XLPE / PVC Options", "STA / SWA Armour", "Copper / Aluminium Options"].map((badge) => (
-                <span key={badge}>{badge}</span>
-              ))}
-            </div>
+            <p className={guide.scope}>Huanyu Cable supplies 0.6/1kV armoured power cables for importers, distributors and project buyers. Our range includes XLPE-insulated STA and SWA cables, with PVC-insulated options available for project review.</p>
           </div>
-          <div className={`xlpe-image-stack ${styles.heroImageColumn}`}>
-            <div className={`product-detail-image xlpe-hero-image ${styles.heroImageFrame}`}>
-              <Image src={heroImage} alt="Low voltage armoured XLPE power cable" width={1254} height={1254} sizes="(max-width: 980px) 100vw, 48vw" priority />
-            </div>
-          </div>
+          <figure className={guide.photo}>
+            <Image src={heroImage} alt="YJV22 steel tape armoured cable with three larger cores and one smaller core" width={1254} height={1254} sizes="(max-width: 560px) 95vw, 520px" priority />
+            <figcaption>YJV22 with one smaller core. The RFQ examples below use four equal cores.</figcaption>
+          </figure>
         </div>
       </section>
 
-      <section className="section">
+      <section className={`section ${guide.selection}`} id="armour-comparison">
         <div className="container">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">ARMOURED CABLE TYPES</span>
-              <h2>0.6/1kV Armoured Cable Types</h2>
-            </div>
-            <div>
-              <p>Choose the cable according to its insulation material, armour construction, outer sheath and project requirements.</p>
-              <p>The Chinese model references below help identify common cable constructions. Final design, production availability and applicable standards are confirmed against the project specification.</p>
-            </div>
+          <span className="eyebrow">Illustrative RFQ lines</span>
+          <h2>Steel tape or steel wire armour?</h2>
+          <div className={guide.pair}>
+            {[
+              {
+                code: "STA",
+                name: "Steel tape armour",
+                catalogue: "CXV/DSTA · Vietnam",
+                check: "This multicore example uses steel tape armour. Check the tape material, thickness, number of layers and overlap.",
+                model: "YJV22",
+                condition: "Check that the double steel tape, bedding and other layers match before comparing designs.",
+              },
+              {
+                code: "SWA",
+                name: "Steel wire armour",
+                catalogue: "N2XRGbY · Indonesia",
+                check: "This example uses steel wire armour. Confirm the wire shape (round or flat), dimensions and bedding material.",
+                model: "YJV32",
+                condition: "Compare only if the design calls for fine round steel wires and the other layers match.",
+              },
+            ].map(({ code, name, catalogue, check, model, condition }) => (
+              <article key={code}>
+                <h3 id={code.toLowerCase()}>{name} ({code})</h3>
+                <p className={guide.line}><span>0.6/1 kV</span> · <span>4C × 95 mm²</span> · <span>Cu/XLPE/<mark>{code}</mark>/PVC</span></p>
+                <p><strong>{catalogue}</strong> {check}</p>
+                <p><strong>Chinese reference · {model}</strong> {condition}</p>
+              </article>
+            ))}
           </div>
-          <div className="xlpe-overview-grid xlpe-two-note-grid">
-            <article className="xlpe-info-card">
-              <h3>XLPE Insulated Steel Tape Armoured Cable</h3>
-              <p><strong>Model references:</strong> YJV22 / YJV23</p>
-              <ul>
-                <li>XLPE insulation</li>
-                <li>Steel tape armour (STA)</li>
-                <li>PVC outer sheath for YJV22</li>
-                <li>PE outer sheath for YJV23</li>
-              </ul>
-              <p>For fixed power distribution installations where steel tape armour is specified.</p>
-            </article>
-            <article className="xlpe-info-card">
-              <h3>XLPE Insulated Steel Wire Armoured Cable</h3>
-              <p><strong>Model references:</strong> YJV32 / YJV33</p>
-              <ul>
-                <li>XLPE insulation</li>
-                <li>Steel wire armour (SWA)</li>
-                <li>PVC outer sheath for YJV32</li>
-                <li>PE outer sheath for YJV33</li>
-              </ul>
-              <p>For fixed power distribution routes requiring additional mechanical protection.</p>
-            </article>
+          <div className={guide.catalogue}>
+            <p><strong>CXV/DATA · Vietnam</strong> — This single-core example uses aluminium tape. AWA refers to aluminium wire armour.</p>
+            <p><strong>N2XBY · Indonesia</strong> — Check the rated voltage, core count and tape material before selecting an armoured cable.</p>
+            <small>Catalogue examples from CADIVI (Vietnam) and SUPREME (Indonesia).</small>
           </div>
-          <div className="xlpe-model-grid">
+          <p className={guide.notice}>If SWA is specified, any change to STA requires your approval.</p>
+          <div className={guide.routes}>
+            <a href="#inquiry">Send your specification</a>
+            <Link href="/products/low-voltage-xlpe-power-cables">Armour unspecified? Review LV XLPE cables</Link>
+            <Link href="/resources/how-to-identify-cable-specifications#regional-cable-designations">Check regional cable codes</Link>
+          </div>
+          <h2 className={guide.subtitle}>Chinese model references by insulation and sheath</h2>
+          <div className={styles.models}>
             {cableTypes.map(([type, label, description]) => (
               <article key={type}>
                 <span>{label}</span>
@@ -139,19 +140,18 @@ export function LowVoltageArmouredProductPage() {
               </article>
             ))}
           </div>
-          <div className="xlpe-overview-grid xlpe-two-note-grid">
-            <article className="xlpe-info-card">
+          <div className={styles.pvc}>
+            <article>
               <h3>PVC Insulated Steel Tape Armoured Cable — VV22</h3>
               <p>PVC-insulated cable with steel tape armour (STA) and PVC outer sheath, subject to confirmation of the required construction and production availability.</p>
             </article>
-            <article className="xlpe-info-card">
+            <article>
               <h3>PVC Insulated Steel Wire Armoured Cable — VV32</h3>
               <p>PVC-insulated cable with steel wire armour (SWA) and PVC outer sheath, subject to confirmation of the required construction and production availability.</p>
             </article>
           </div>
           <div className="review-note">
-            <p>VV22 and VV32 are Chinese model references for common PVC-insulated armoured cable constructions. Availability, final design, testing and documentation are confirmed against each project specification before quotation.</p>
-            <p>YJV22, YJV23, YJV32, YJV33, VV22 and VV32 are Chinese model references. They are not automatic equivalents to IEC, BS, EN or other national cable designations. Confirm the actual cable design and applicable project specification before quotation.</p>
+            YJV22, YJV23, YJV32, YJV33, VV22 and VV32 are Chinese model references. They are not automatic equivalents to IEC, BS, EN or other national cable designations. Confirm the actual cable design and applicable project specification before quotation.
           </div>
         </div>
       </section>
@@ -168,11 +168,11 @@ export function LowVoltageArmouredProductPage() {
             </p>
           </div>
           <div className="xlpe-table-wrap">
-            <table className="xlpe-table">
+            <table className={`xlpe-table ${guide.table}`}>
               <thead>
                 <tr>
-                  <th>Product feature</th>
-                  <th>Options and buyer guidance</th>
+                  <th scope="col">Product feature</th>
+                  <th scope="col">Options and buyer guidance</th>
                 </tr>
               </thead>
               <tbody>
@@ -193,7 +193,7 @@ export function LowVoltageArmouredProductPage() {
               height={1024}
               sizes="(max-width: 640px) calc(100vw - 28px), (max-width: 1200px) 90vw, 1100px"
             />
-            <figcaption>The layer labelled &quot;Bedding Tape&quot; represents the bedding / inner covering beneath the armour. Depending on the specified cable design and applicable standard, this layer may be an extruded inner sheath or a lapped bedding layer. For STA versions, steel tape armour replaces the steel wire armour shown.</figcaption>
+            <figcaption>This example shows steel wire armour (SWA). The layer labelled &quot;Bedding Tape&quot; represents the bedding / inner covering beneath the armour. Depending on the specified cable design and applicable standard, this layer may be an extruded inner sheath or a lapped bedding layer.</figcaption>
           </figure>
           <div className="spec-table xlpe-spec-table">
             <div>
@@ -206,7 +206,7 @@ export function LowVoltageArmouredProductPage() {
             </div>
           </div>
           <p className="review-note">
-            <strong>Single-core AC cable note:</strong> For single-core cables used in AC circuits, armour material requires special consideration. Conventional magnetic steel armour must not be specified automatically. Confirm the circuit type and required non-magnetic armour construction before quotation. Aluminium wire armour (AWA) is one non-magnetic armour option that may be specified for single-core AC cable designs where mechanical protection is required. The final armour material and cable construction must be confirmed against the circuit arrangement, installation conditions and applicable project specification.
+            <strong>Single-core AC circuits</strong> require a separate armour review. Do not assume conventional magnetic steel armour is suitable. Aluminium wire armour (AWA) is one possible non-magnetic option. Confirm the material and construction against the circuit arrangement, installation conditions and project specification before quotation. See the <Link className="related-guide-link" href="/resources/sta-vs-swa-armoured-cable-guide">STA and SWA selection guide</Link>.
           </p>
           <div className="review-note">
             <strong>Performance options and related cable range:</strong> Flame-retardant, fire-resistant and LSZH versions can be reviewed when required by the project and subject to the confirmed cable construction. For detailed low-smoke, halogen-free, flame-retardant and fire-resistant cable options, see our <Link href="/products/lszh-fire-safe-cables">LSZH &amp; Fire-safe Cables</Link> range.
@@ -291,9 +291,7 @@ export function LowVoltageArmouredProductPage() {
             </ul>
             <div className="review-note">
               <p><strong>Don&apos;t have a complete specification?</strong> That&apos;s fine. Email your BOQ, cable schedule, technical datasheet, project description or a photo of the existing cable marking to <a href={`mailto:${site.email}`}>{site.email}</a>. We can review the information and identify the details that need confirmation before quotation.</p>
-              <p>Preparing an XLPE cable enquiry? Use our <Link className="related-guide-link" href="/resources/low-voltage-xlpe-cable-rfq-checklist">Low Voltage XLPE Cable RFQ Checklist</Link> to organize the key information before quotation.</p>
-              <p>Need help comparing steel tape and steel wire armour?</p>
-              <p><Link className="text-link related-guide-link" href="/resources/sta-vs-swa-armoured-cable-guide"><strong>STA vs SWA Armoured Cable Selection Guide</strong><span aria-hidden="true">→</span></Link></p>
+              <p>Preparing an XLPE cable enquiry? Use our <Link className="related-guide-link" href="/resources/low-voltage-xlpe-cable-rfq-checklist#lv-rfq-template">low-voltage RFQ template</Link> to organise the key information before quotation.</p>
             </div>
           </div>
           <aside className="spec-aside">
@@ -327,15 +325,15 @@ export function LowVoltageArmouredProductPage() {
         </div>
       </section>
 
-      <section className="section quote-section" id="inquiry">
+      <section className={`section quote-section ${guide.inquiry}`} id="inquiry">
         <div className="container quote-grid">
           <div>
-            <span className="eyebrow light">REQUEST A QUOTE</span>
+            <span className="eyebrow light">Project enquiry</span>
             <h2>Request a Quote for 0.6/1kV Armoured Power Cables</h2>
-            <p>Looking for a low-voltage armoured cable manufacturer in China?</p>
-            <p>Send us your cable type, rated voltage, core configuration, conductor size, quantity and destination.</p>
-            <p>If you have a BOQ, drawings, cable schedule or technical specification, please email them to <a href={`mailto:${site.email}`}>{site.email}</a>. If some details are not available, share the information you already have. We will review the requirements and confirm the suitable cable construction, applicable standard and quotation basis.</p>
-            <p>Partial project information is also welcome for an initial review.</p>
+            <p>Looking for a low-voltage armoured cable manufacturer in China? Send the armour requirement exactly as written, the quantity and the destination. Include the rated voltage, core sizes and project standard if available.</p>
+            <p>Paste the key specification line here (up to 5,000 characters). For longer schedules or attachments, email the original file.</p>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <p>We will review the requirements and confirm the suitable cable construction, applicable standard and quotation basis.</p>
           </div>
           <InquiryForm compact />
         </div>

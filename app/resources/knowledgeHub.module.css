@@ -42,6 +42,55 @@
   border-left: 3px solid var(--orange);
   background: #fff8f2;
 }
+.scheduleGuide :global(.buyer-guide-hero) {
+  min-height: 0;
+  padding-block: clamp(118px, 10vw, 152px) clamp(38px, 5vw, 72px);
+}
+.scheduleGuide :global(.buyer-guide-hero) h1 {
+  max-width: 30ch;
+  font-size: clamp(34px, 4.2vw, 60px);
+  line-height: 1.1;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.scheduleGuide :global(.buyer-guide-hero) p {
+  margin: 20px 0 0;
+  color: #e6f0f6;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.6;
+}
+.scheduleGuide :global(.buyer-guide-hero) strong { color: white; }
+.scheduleGuide > :global(.section) { padding-top: clamp(30px, 4vw, 56px); }
+.scheduleGuide .toc { margin-top: 0; }
+.scheduleGuide .quote { user-select: all; border-color: var(--orange); }
+.fieldLabel { display: none; }
+@media (max-width: 760px) {
+  .scheduleGuide .tableHint { display: none; }
+  .scheduleGuide .body .tableArea :global(.buyer-guide-table-wrap) { border: 0; }
+  .scheduleGuide .body .table, .scheduleGuide .table tbody,
+  .scheduleGuide .table tr, .scheduleGuide .table tr td {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+  /* Keep the original column headings available to screen readers. */
+  .scheduleGuide .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .scheduleGuide .table tr { border: 1px solid var(--line); }
+  .scheduleGuide .table tr + tr { margin-top: 18px; }
+  .scheduleGuide .table tr td { padding: 12px 16px; color: #33414d; font-size: 16px; }
+  .scheduleGuide .table tr td:first-child { color: white; background: var(--navy); font-size: 18px; }
+  .scheduleGuide .table tr td:last-child { border-bottom: 0; }
+  .scheduleGuide .table td:first-child :is(a, strong) { color: inherit; }
+  .fieldLabel { display: block; font-weight: 700; font-size: 14px; color: var(--blue); margin-bottom: 3px; }
+  .fieldLabel::before { content: attr(data-label); }
+  .scheduleGuide .table td:first-child .fieldLabel { color: #ffb789; }
+}
 .tableArea { margin: 28px 0 42px; }
 .tableHint {
   display: none;
@@ -284,3 +333,15 @@
 }
 
 .stageHeading { margin: 29px 0 14px; padding-top: 17px; border-top: 1px solid var(--line); color: var(--navy); font-size: 20px; line-height: 1.4; }
+
+.codeIndex {
+  list-style: none;
+  padding: 0;
+  border-top: 3px solid var(--blue);
+}
+.codeIndex li {
+  margin: 0;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  background: #f5f8fa;
+}

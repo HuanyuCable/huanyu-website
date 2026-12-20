@@ -1,31 +1,20 @@
-.hero .heroGrid {
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
-  gap: clamp(36px, 4vw, 60px);
-  align-items: center;
+.models, .pvc {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
+.models { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 18px; }
+.models article, .pvc article { padding: 20px; background: var(--soft); }
+.models span { color: #4b6172; font-size: 14px; }
+.models h3, .pvc h3 { margin: 6px 0; color: var(--blue); font-size: 20px; }
+.models p, .pvc p { margin: 0; font-size: 15px; color: #405566; }
 
-.hero .heroImageColumn {
-  width: 100%;
-  min-width: 0;
-  align-self: center;
+@media (max-width: 980px) {
+  .models { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-.hero .heroImageFrame {
-  aspect-ratio: 1;
-  padding: 8px;
+@media (max-width: 600px) {
+  .models, .pvc { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }
-
-.hero .heroImageFrame img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  padding: 0;
-  border: 0;
-  box-shadow: none;
-  object-fit: contain;
-}
-
 .constructionFigure {
   width: min(100%, 1100px);
   margin: 34px auto 38px;
@@ -46,42 +35,7 @@
   text-align: center;
 }
 
-@media (max-width: 980px) {
-  .hero .heroGrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 34px;
-  }
-
-  .hero .heroImageColumn {
-    max-width: 560px;
-    margin-inline: auto;
-  }
-}
-
 @media (max-width: 640px) {
-  .hero {
-    padding-top: 120px;
-    padding-bottom: 58px;
-  }
-
-  .hero .heroBadges {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 22px;
-  }
-
-  .hero .heroBadges span {
-    width: auto;
-    padding: 9px 8px;
-    font-size: 12px;
-    line-height: 1.35;
-  }
-
-  .hero .heroImageFrame {
-    padding: 6px;
-  }
-
   .constructionFigure {
     margin-top: 26px;
     margin-bottom: 30px;

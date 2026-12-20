@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 import { createBreadcrumbJsonLd, createTechArticleJsonLd } from "@/lib/structuredData";
 import { CableProcurementGuide } from "./CableProcurementGuide";
 import { KnowledgeHubArticle } from "../KnowledgeHubArticle";
+import styles from "../resources.module.css";
 
 export function generateStaticParams() {
   return buyerGuides.map((guide) => ({ slug: guide.slug }));
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const url = `${site.url}/resources/${guide.slug}`;
 
   return {
-    title: { absolute: seoTitle },
+    title: guide.markdownSection ? seoTitle : { absolute: seoTitle },
     description: seoDescription,
     alternates: { canonical: `/resources/${guide.slug}` },
     openGraph: {
@@ -148,9 +149,9 @@ function StaVsSwaGuide() {
         <p>
           Provide the planned pulling method, route length, bends, elevation changes and any defined tensile requirement. These details help determine whether the proposed armour and overall construction are appropriate. They also affect drum length and installation planning, so they should be shared before the supplier confirms an offer.
         </p>
-        <h3>4. Cable core configuration</h3>
+        <h3 className={styles.guideTarget} id="single-core-ac">4. Cable core configuration</h3>
         <p>
-          Confirm single-core or multicore construction, conductor material, number of cores and cross-section. Armour selection must be reviewed together with the circuit design and applicable requirements. Do not assume that an armour arrangement used on a multicore cable can be transferred unchanged to every single-core circuit.
+          Confirm single-core or multicore construction, conductor material, number of cores and cross-section. For single-core AC circuits, check the project requirements and armour material before selecting a design. Neither a multicore armour arrangement nor aluminium wire armour (AWA) should be assumed.
         </p>
         <h3>5. Project specification</h3>
         <p>
@@ -173,7 +174,7 @@ function StaVsSwaGuide() {
         <div className="buyer-guide-related">
           <h2>Related product pages</h2>
           <p>
-            Review Huanyu Cable’s <Link href="/products/low-voltage-armoured-power-cables">Low Voltage Armoured Power Cables</Link> for STA and SWA project options, or the <Link href="/products/medium-voltage-xlpe-power-cables">Medium Voltage Power Cables</Link> page for screened XLPE constructions up to 35 kV. Available designs are confirmed against the submitted specification before quotation.
+            Review Huanyu Cable’s <Link href="/products/low-voltage-armoured-power-cables#armour-comparison">Low Voltage Armoured Power Cables</Link> for STA and SWA project options, or the <Link href="/products/medium-voltage-xlpe-power-cables">Medium Voltage Power Cables</Link> page for screened XLPE constructions up to 35 kV. Available designs are confirmed against the submitted specification before quotation.
           </p>
         </div>
       </div>
@@ -198,12 +199,12 @@ function MediumVoltageSelectionGuide() {
           A medium voltage cable inquiry needs more than conductor size and total length. Voltage class, core configuration, conductor material, screen design, armour, sheath, installation route, testing and documentation must be reviewed as one cable design. The following sequence helps EPC and procurement teams prepare a clear RFQ for medium voltage XLPE power cables from 3.6/6 kV to 35 kV.
         </p>
 
-        <h2>1. Identify the system voltage and cable voltage class</h2>
+        <h2 className={styles.guideTarget} id="voltage-markings">1. Identify the system voltage and cable voltage class</h2>
         <p>
           Start with the system nominal voltage, maximum system voltage where specified, earthing arrangement and the cable voltage designation required by the project. Common project classes can include 3.6/6 kV, 6/10 kV, 8.7/15 kV, 12/20 kV, 18/30 kV, 21/35 kV and 26/35 kV, but these designations are not automatically interchangeable. The cable rating must follow the confirmed system and project specification.
         </p>
         <p>
-          International RFQs may describe a project simply as an “11 kV cable” or “33 kV cable” requirement. Those system-voltage labels alone do not confirm the cable&apos;s U₀/U(Um) designation, required insulation level or test scope. Please provide the approved project cable schedule or specification, including the requested voltage designation and earthing assumptions where stated, before an equivalent cable construction is reviewed.
+          International RFQs may describe a project simply as an “11 kV cable” or “33 kV cable” requirement. Those system-voltage labels alone do not confirm the cable&apos;s U₀/U(Um) designation, required insulation level or test scope. Include the original cable marking and earthing details where available. If the enquiry only says “35 kV”, see <Link href="/resources/what-we-check-when-mv-cable-rfq-only-says-35-kv">what to check before quoting a 35 kV cable</Link>.
         </p>
         <p>
           IEC 60502-2 is commonly referenced for medium-voltage power cable project specifications within its applicable scope. IEC 60502-2-based project requirements can be reviewed against the confirmed cable design, testing scope and documentation requirements. This is a specification-review statement, not a certification claim.
@@ -225,6 +226,9 @@ function MediumVoltageSelectionGuide() {
         </p>
 
         <h2>5. Define conductor, insulation and metallic screens</h2>
+        <p>
+          For a separate entry such as <strong className={styles.coreSize}>3 × 185/25</strong>, check the column heading and units. Does /25 describe the metallic screen cross-section? Confirm whether it applies to each core or to the cable as a whole. Do not add /25 to other lines.
+        </p>
         <p>
           A screened MV XLPE cable typically includes a conductor screen, XLPE insulation, an insulation screen and a metallic screen. Confirm the metallic screen form and required area, such as a specified copper tape or other project-defined arrangement. Screen design influences the cable construction and must match the system, fault-current study, accessories and specification. Do not submit only “XLPE cable” if the screen details are stated elsewhere in the project documents.
         </p>
@@ -255,23 +259,29 @@ function MediumVoltageSelectionGuide() {
           Huanyu Cable reviews IEC 60502-2-based, applicable GB/T or project-specific requirements against the confirmed cable design. Final testing and document commitments should appear in the quotation or agreed technical file; a general reference to a standard should not be read as an unverified product certification.
         </p>
 
-        <h2>BOQ and RFQ checklist</h2>
-        <ul className="buyer-guide-checklist">
-          <li>System voltage, cable voltage designation and earthing information where specified</li>
-          <li>Single-core or three-core construction</li>
-          <li>Copper or aluminium conductor and nominal cross-section</li>
-          <li>Conductor screen, insulation screen and metallic screen design</li>
-          <li>Unarmoured, STA or SWA requirement</li>
-          <li>PVC, PE or project-specific sheath and fire-performance requirements</li>
-          <li>Installation route and pulling conditions</li>
-          <li>Applicable standard, testing, inspection and document scope</li>
-          <li>Cable quantity, drum length, destination and required schedule</li>
-        </ul>
+        <h2 className={styles.guideTarget} id="mv-rfq-template">Medium Voltage XLPE Cable RFQ Template</h2>
+        <p>Copy the template into your enquiry. Leave unknown fields blank.</p>
+        <pre className={styles.rfqTemplate}>{`Please quote for the following medium-voltage cable.
+Original BOQ line or cable marking  ______
+Cable voltage rating as printed  ______
+System voltage and earthing arrangement, if known  ______
+Conductor material and cross-section  ______
+Number of cables and cores per cable  ______
+Insulation and outer sheath  ______
+Metallic screen material and cross-section  ______
+Screen around each core or all cores together  ______
+Armour type and material, if specified  ______
+Installation method  ______
+Applicable standard and edition  ______
+Required tests and documents  ______
+Number of runs and length per run  ______
+Delivery destination  ______
+Mandatory requirements and permitted alternatives  ______`}</pre>
 
         <div className="buyer-guide-related">
           <h2>Review the medium voltage product range</h2>
           <p>
-            See <Link href="/products/medium-voltage-xlpe-power-cables">Medium Voltage XLPE Power Cables</Link> for representative voltage classes, conductor and screen layers, unarmoured, STA and SWA options, applications and the project inquiry route. Final availability remains subject to the confirmed specification.
+            Compare <Link href="/products/medium-voltage-xlpe-power-cables#three-core">three single-core cables with one three-core cable</Link> and review the voltage, screen and armour details before sending your cable schedule. Final availability remains subject to the confirmed specification.
           </p>
         </div>
       </div>
@@ -863,7 +873,7 @@ function LowVoltageXlpeRfqChecklistGuide() {
           For this product range, the typical project reference is 0.6/1 kV low-voltage power distribution. The cable voltage designation should follow the project document, cable schedule or technical specification.
         </p>
         <p>
-          If different voltage descriptions appear in the BOQ and technical specification, the discrepancy should be clarified before the cable construction is finalized.
+          Record the operating voltage separately from the cable voltage rating as printed. If the BOQ and technical specification disagree, ask which rating applies.
         </p>
 
         <h2>2. Confirm copper or aluminium conductor</h2>
@@ -879,7 +889,7 @@ function LowVoltageXlpeRfqChecklistGuide() {
           The RFQ should state the required number of cores and nominal conductor cross-section for each cable item. Common project configurations may include single-core and multicore designs, but the final construction should follow the cable schedule and project specification.
         </p>
         <p>
-          Where several cable sizes are required, each size should be listed separately with its corresponding quantity.
+          For example, <span className={styles.coreSize}>4 × 95 mm²</span> means four equal cores. For <span className={styles.coreSize}>3 × 95 + 1 × 50 mm²</span>, confirm the function of the smaller core and keep any N, PE or PEN marking as printed. List each cable size with its own quantity.
         </p>
 
         <h2>4. Confirm unarmoured or armoured construction</h2>
@@ -917,24 +927,28 @@ function LowVoltageXlpeRfqChecklistGuide() {
           Packing arrangements should be confirmed together with the final cable size and order quantity rather than assumed from a generic product listing.
         </p>
 
-        <h2>Low Voltage XLPE Cable RFQ Checklist</h2>
-        <ul className="buyer-guide-checklist">
-          <li>Rated / system voltage</li>
-          <li>Copper or aluminium conductor</li>
-          <li>Number of cores</li>
-          <li>Conductor cross-section</li>
-          <li>Unarmoured / armour requirement</li>
-          <li>PVC / PE / specified sheath</li>
-          <li>Applicable standard / specification</li>
-          <li>Required testing / documents</li>
-          <li>Quantity and packing</li>
-          <li>Destination and schedule</li>
-        </ul>
+        <h2 className={styles.guideTarget} id="lv-rfq-template">Low Voltage XLPE Cable RFQ Template</h2>
+        <p>Copy the template into your enquiry. Leave unknown fields blank.</p>
+        <pre className={styles.rfqTemplate}>{`Please quote for the following low-voltage cable.
+Original BOQ line or cable marking  ______
+Cable voltage rating as printed  ______
+Operating voltage, if known  ______
+Conductor material  ______
+Number of cores and conductor size for each core  ______
+Function of any reduced-size core, if specified  ______
+Insulation and outer sheath  ______
+Armour type and material, if specified  ______
+Installation method  ______
+Applicable standard and edition  ______
+Required tests and documents  ______
+Number of runs and length per run  ______
+Delivery destination  ______
+Mandatory requirements and permitted alternatives  ______`}</pre>
 
         <div className="buyer-guide-related">
           <h2>Related product pages</h2>
           <p>
-            Review <Link href="/products/low-voltage-xlpe-power-cables">Low Voltage XLPE Power Cables</Link> for the general low-voltage family, <Link href="/products/low-voltage-armoured-power-cables">Low Voltage Armoured Power Cables</Link> for project-specified armoured constructions, and the <Link href="/resources/sta-vs-swa-armoured-cable-guide">STA vs SWA Armoured Cable guide</Link> for armour selection factors. To request a project review, use the <Link href="/contact">Contact / RFQ</Link> page.
+            Review the <Link href="/products/low-voltage-xlpe-power-cables#model-family">unarmoured XLPE model references</Link>, the <Link href="/products/low-voltage-armoured-power-cables#armour-comparison">STA and SWA construction comparison</Link> for armoured cables, and the <Link href="/resources/sta-vs-swa-armoured-cable-guide">STA vs SWA Armoured Cable guide</Link> for armour selection factors. To request a project review, use the <Link href="/contact">Contact / RFQ</Link> page.
           </p>
         </div>
       </div>
@@ -987,7 +1001,7 @@ function LszhFlameFireComparisonGuide() {
             </tbody>
           </table>
         </div>
-        <p>These terms are related to fire performance, but they are not interchangeable.</p>
+        <p>An LSHF marking describes a material requirement. A mica layer alone cannot establish circuit integrity for a specified duration. Check the test method and report for the actual construction.</p>
 
         <>
           <h2>1. What does LSZH mean?</h2>
@@ -1095,7 +1109,7 @@ function LszhFlameFireComparisonGuide() {
         <div className="buyer-guide-related">
           <h2>Related product pages</h2>
           <p>
-            Review <Link href="/products/lszh-fire-safe-cables">LSZH &amp; Fire-safe Cables</Link>, <Link href="/products/low-voltage-xlpe-power-cables">Low Voltage XLPE Power Cables</Link>, <Link href="/products/low-voltage-armoured-power-cables">Low Voltage Armoured Power Cables</Link>, <Link href="/products/building-wires-flexible-cables">Building Wires &amp; Flexible Cables</Link>, and <Link href="/products/control-instrumentation-cables">Control &amp; Instrumentation Cables</Link>. To submit a project requirement, use the <Link href="/contact">Contact / RFQ</Link> page.
+            Review <Link href="/products/lszh-fire-safe-cables#performance-types">LSZH &amp; Fire-safe Cables</Link>, <Link href="/products/low-voltage-xlpe-power-cables">Low Voltage XLPE Power Cables</Link>, <Link href="/products/low-voltage-armoured-power-cables">Low Voltage Armoured Power Cables</Link>, <Link href="/products/building-wires-flexible-cables">Building Wires &amp; Flexible Cables</Link>, and <Link href="/products/control-instrumentation-cables">Control &amp; Instrumentation Cables</Link>. To submit a project requirement, use the <Link href="/contact">Contact / RFQ</Link> page.
           </p>
         </div>
       </div>
@@ -2136,6 +2150,7 @@ export default async function BuyerGuidePage({ params }: { params: Promise<{ slu
         ])}
       />
       <JsonLd data={createTechArticleJsonLd(guide)} />
+      {guide.markdownSection && <KnowledgeHubArticle guide={guide} />}
       {slug === "cable-standards-vs-certifications" && <KnowledgeHubArticle guide={guide} />}
       {slug === "how-to-identify-cable-specifications" && <KnowledgeHubArticle guide={guide} />}
       {slug === "shielded-vs-unshielded-control-instrumentation-cables" && <KnowledgeHubArticle guide={guide} />}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { InquiryForm } from "@/components/InquiryForm";
 import { TrackedLink } from "@/components/TrackedLink";
 import { site } from "@/lib/site";
+import guide from "./PowerCableSelection.module.css";
 
 const mvImages = {
   hero: "/images/products/medium-voltage-xlpe/mv-xlpe-hero.png",
@@ -138,54 +139,62 @@ function ApplicationCards() {
 export function MediumVoltageXlpeProductPage() {
   return (
     <>
-      <section className="product-detail-hero xlpe-product-hero">
-        <div className="container product-detail-grid">
+      <section className={`product-detail-hero xlpe-product-hero ${guide.hero}`}>
+        <div className={`container product-detail-grid ${guide.heroGrid}`}>
           <div>
-            <Link className="back-link" href="/products">Back to all products</Link>
-            <span className="eyebrow light">Medium Voltage XLPE Power Cables</span>
+            <Link className="back-link" href="/products">← All products</Link>
+            <span className="eyebrow light">Cable rating and core arrangement</span>
             <h1>Medium Voltage XLPE Power Cables</h1>
-            <p>
-              Huanyu Cable manufactures medium voltage XLPE power cables from 3.6/6 kV up to 26/35 kV for substations, industrial facilities, utility distribution and infrastructure projects. Copper and aluminium conductor, unarmoured, STA and SWA constructions are reviewed against IEC 60502-2 within its applicable voltage scope, applicable GB/T requirements or the confirmed project specification.
-            </p>
-            <div className="xlpe-hero-badges">
-              {["3.6/6 kV to 35 kV", "XLPE insulated MV cables", "Unarmoured / STA / SWA", "Project-based specification review"].map((badge) => (
-                <span key={badge}>{badge}</span>
-              ))}
-            </div>
+            <p>Does your schedule give the system voltage or the cable rating? Send the voltage exactly as written, along with any screen requirements.</p>
+            <a href="#three-core" className={guide.jump}>Check the core count <span>3 × 185 mm² ↓</span></a>
             <div className="hero-actions">
               <Link className="button" href="#inquiry" data-ga-event="rfq_click" data-ga-cta-location="product_hero" data-ga-product-slug="medium-voltage-xlpe-power-cables">Request MV Cable Quote</Link>
               <Link className="button button-ghost" href="#specifications">View Specifications</Link>
             </div>
+            <p className={guide.scope}>Huanyu Cable manufactures medium voltage XLPE power cables from 3.6/6 kV up to 26/35 kV for substations, industrial facilities, utility distribution and infrastructure projects. Copper and aluminium conductor, unarmoured, STA and SWA constructions are reviewed against IEC 60502-2 within its applicable voltage scope, applicable GB/T requirements or the confirmed project specification.</p>
           </div>
-          <div>
-            <div className="product-detail-image xlpe-hero-image">
-              <Image src={mvImages.hero} alt="Medium voltage XLPE power cable for distribution projects" width={1200} height={1200} sizes="(max-width: 980px) 100vw, 45vw" priority />
-            </div>
-            <p className="product-image-note">Representative medium voltage cable image for structure and specification review. Final construction is confirmed against the project specification before quotation.</p>
-          </div>
+          <figure className={guide.photo}>
+            <Image src={mvImages.hero} alt="Three-core medium voltage cable marked 8.7/15 kV 3×300" width={1254} height={1254} sizes="(max-width: 560px) 95vw, 520px" priority />
+            <figcaption>The cable shown is marked 3×300. The RFQ example below uses <span>3 × 185 mm²</span>.</figcaption>
+          </figure>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container xlpe-overview-grid">
-          <article className="xlpe-info-card">
-            <span className="eyebrow">Product overview</span>
-            <h2>XLPE insulated MV cable for project power distribution</h2>
-            <p>
-              Huanyu Cable supplies medium voltage XLPE power cables for distribution networks, substations, industrial plants, renewable energy grid-connection projects and large facilities. Cable construction is reviewed according to the confirmed voltage class, route conditions, conductor material, screen design, armour requirement and documentation scope.
-            </p>
-          </article>
-          <article className="xlpe-info-card">
-            <span className="eyebrow">Design options</span>
-            <h2>Copper or aluminum, unarmoured, STA and SWA designs</h2>
-            <p>
-              Typical Chinese model references for MV cable construction families include YJV, YJY, YJV22, YJV23, YJV32 and YJV33. Steel tape armour and steel wire armour are selected by installation conditions, while conductor, sheath and final project designation are confirmed project by project.
-            </p>
-          </article>
-        </div>
+      <section className={`section ${guide.selection}`}>
         <div className="container">
-          <div className="review-note">
-            For an MV cable quotation, share the system voltage, cable designation, single-core or three-core construction, conductor size, screen design, armour, sheath and installation route. Applicable IEC 60502-2, GB/T or project-specific requirements, together with required tests and documents, are reviewed before the final construction is confirmed.
+          <span className="eyebrow">Voltage identification</span>
+          <h2>Which voltage do you have?</h2>
+          <div className={guide.pair}>
+            <article>
+              <h3>I know the system voltage</h3>
+              <p className={guide.line}><span>11 kV system</span> or <span>33 kV network</span></p>
+              <p>Ask for the cable rating specified for the project. The network voltage alone cannot determine it.</p>
+              <p>Share the utility specification, maximum system voltage and earthing arrangement if available.</p>
+            </article>
+            <article>
+              <h3>I have a cable rating</h3>
+              <p className={guide.line}><span>8.7/15 kV</span> · <span>3 × 185 mm²</span></p>
+              <p>Confirm the conductor and insulation materials. Is the metallic screen specified for each core or for the cable as a whole?</p>
+              <p>Include the screen material and cross-section, then any armour and outer sheath requirements.</p>
+            </article>
+          </div>
+          <div className={guide.catalogue}>
+            <h3 id="mv-markings">N2XSY or NA2XSY?</h3>
+            <p>In these screened medium-voltage cable examples, <strong>N2XSY</strong> has a copper conductor and <strong>NA2XSY</strong> has an aluminium conductor. Please include the rated voltage, metallic screen material and screen cross-section.</p>
+            <p><strong>Does the marking read N2XY?</strong> The catalogue lists this as a <Link href="/products/low-voltage-xlpe-power-cables">0.6/1 kV cable</Link>. Check the voltage and screen requirements in your original specification.</p>
+            <small>European catalogue examples from HELUKABEL.</small>
+          </div>
+          <div className={guide.cores}>
+            <h3 id="three-core">How many cables and how many cores?</h3>
+            <dl>
+              <div><dt>3 × 1C × 185 mm²</dt><dd>Three single-core cables, each with one 185 mm² conductor.</dd></div>
+              <div><dt>1 × 3C × 185 mm²</dt><dd>One three-core cable with three 185 mm² conductors.</dd></div>
+            </dl>
+            <p>Neither line gives a length. How long should each cable be?</p>
+          </div>
+          <div className={guide.routes}>
+            <a href="#inquiry">Send your cable schedule</a>
+            <Link href="/resources/how-to-identify-cable-specifications#regional-cable-designations">Check a regional cable code</Link>
           </div>
         </div>
       </section>
@@ -197,8 +206,9 @@ export function MediumVoltageXlpeProductPage() {
               <span className="eyebrow">Product range</span>
               <h2>Typical medium voltage cable types</h2>
             </div>
-            <p>Representative constructions are listed for initial selection. Final cable type, voltage class and testing scope are confirmed during specification review.</p>
+            <p>Huanyu Cable supplies medium voltage XLPE power cables for distribution networks, substations, industrial plants, renewable energy grid-connection projects and large facilities.</p>
           </div>
+          <p>These Chinese model references illustrate construction types. Confirm the voltage class, installation route, screens, sheath, applicable standard, tests and documents for each project. Final construction is confirmed against the project specification before quotation.</p>
           <div className="xlpe-model-grid">
             {productTypes.map(([model, title, text]) => (
               <article key={model}>
@@ -211,7 +221,7 @@ export function MediumVoltageXlpeProductPage() {
         </div>
       </section>
 
-      <section className="section product-detail-section" id="cable-construction">
+      <section className={`section product-detail-section ${guide.target}`} id="cable-construction">
         <div className="container">
           <div className="product-section-intro">
             <span className="eyebrow">Typical construction</span>
@@ -220,11 +230,11 @@ export function MediumVoltageXlpeProductPage() {
           <div className="product-section-grid product-section-grid-wide">
             <div className="product-section-main">
               <div className="xlpe-table-wrap">
-                <table className="xlpe-table">
+                <table className={`xlpe-table ${guide.table}`}>
                   <thead>
                     <tr>
-                      <th>Layer</th>
-                      <th>Description</th>
+                      <th scope="col">Layer</th>
+                      <th scope="col">Description</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -238,14 +248,17 @@ export function MediumVoltageXlpeProductPage() {
                 </table>
               </div>
               <div className="review-note">
-                Medium voltage XLPE cable construction normally includes conductor screen, insulation screen and metallic screen layers. Exact screen design and materials are confirmed against the project specification.
+                The metallic screen is part of the electrical design. Armour provides mechanical protection. Confirm each layer separately, including the screen material and cross-section.
               </div>
             </div>
             <aside className="product-section-visuals xlpe-image-stack mv-image-stack">
-              <figure className="mv-visual-card mv-structure-card final-refined-media">
-                <Image src={mvImages.structure} alt="Typical screened structure of medium voltage XLPE power cable" width={1200} height={900} sizes="(max-width: 980px) 100vw, 46vw" />
+              <figure className={guide.screen}>
+                <div className="mv-visual-card mv-structure-card final-refined-media">
+                  <Image src={mvImages.structure} alt="MV cable layers showing copper tape screens around the individual insulated cores" width={1200} height={900} sizes="(max-width: 980px) 100vw, 46vw" />
+                </div>
+                <figcaption>The copper tape shown is the metallic screen. No separate armour layer is shown.</figcaption>
               </figure>
-              <figure className="mv-visual-card mv-product-card">
+              <figure className={`mv-visual-card mv-product-card ${guide.detail}`}>
                 <Image src={mvImages.angled} alt="Close-up of medium voltage XLPE power cable" width={1200} height={1200} sizes="(max-width: 980px) 100vw, 46vw" />
               </figure>
             </aside>
@@ -253,7 +266,7 @@ export function MediumVoltageXlpeProductPage() {
         </div>
       </section>
 
-      <section className="section section-muted" id="specifications">
+      <section className={`section section-muted ${guide.target}`} id="specifications">
         <div className="container">
           <div className="section-heading">
             <div>
@@ -263,11 +276,11 @@ export function MediumVoltageXlpeProductPage() {
             <p>These parameters are for specification review and should be confirmed with the required cable design, installation environment and documentation requirements.</p>
           </div>
           <div className="xlpe-table-wrap">
-            <table className="xlpe-table">
+            <table className={`xlpe-table ${guide.table}`}>
               <thead>
                 <tr>
-                  <th>Item</th>
-                  <th>Typical project review scope</th>
+                  <th scope="col">Item</th>
+                  <th scope="col">Typical project review scope</th>
                 </tr>
               </thead>
               <tbody>
@@ -292,7 +305,7 @@ export function MediumVoltageXlpeProductPage() {
               <li>Required tests, standards and delivery documents</li>
             </ul>
             <p>Need help confirming a project voltage designation, armour or test-document requirement?</p>
-            <p><Link className="text-link related-guide-link" href="/resources/medium-voltage-xlpe-cable-selection-guide"><strong>View MV XLPE Cable Selection Guide</strong><span aria-hidden="true">→</span></Link></p>
+            <p><Link className="text-link related-guide-link" href="/resources/medium-voltage-xlpe-cable-selection-guide#mv-rfq-template"><strong>View the medium-voltage RFQ template</strong><span aria-hidden="true">→</span></Link></p>
             <p>For a project file or BOQ, <TrackedLink className="text-link" href={`mailto:${site.email}`} eventName="email_click" eventParameters={{ product_slug: "medium-voltage-xlpe-power-cables" }}>Email BOQ / Specs <span>-&gt;</span></TrackedLink></p>
           </div>
           <div className="review-note">
@@ -319,7 +332,7 @@ export function MediumVoltageXlpeProductPage() {
               </div>
             </div>
             <aside className="product-section-visuals">
-              <figure className="xlpe-feature-image mv-feature-image">
+              <figure className={`xlpe-feature-image mv-feature-image ${guide.detail}`}>
                 <Image src={mvImages.armoured} alt="Armoured medium voltage XLPE power cable option" width={1200} height={1200} sizes="(max-width: 980px) 100vw, 34vw" />
               </figure>
             </aside>
@@ -357,7 +370,7 @@ export function MediumVoltageXlpeProductPage() {
               </ul>
             </div>
             <aside className="product-section-visuals">
-              <figure className="xlpe-feature-image mv-feature-image">
+              <figure className={`xlpe-feature-image mv-feature-image ${guide.detail}`}>
                 <Image src={mvImages.brochure} alt="Medium voltage cable documentation and product overview" width={1200} height={1200} sizes="(max-width: 980px) 100vw, 34vw" />
               </figure>
             </aside>
@@ -403,14 +416,14 @@ export function MediumVoltageXlpeProductPage() {
         </div>
       </section>
 
-      <section className="section quote-section" id="inquiry">
+      <section className={`section quote-section ${guide.inquiry}`} id="inquiry">
         <div className="container quote-grid">
           <div>
             <span className="eyebrow light">Medium voltage cable inquiry</span>
             <h2>Send your MV cable requirements for specification review.</h2>
-            <p>
-              Please include voltage class, cable type, conductor material, core number, cross-section, armour type, sheath material, standard, quantity and installation environment.
-            </p>
+            <p>Keep the original voltage designation and include the conductor and screen requirements. Add the core sizes, armour, sheath, standard, quantity and installation details if available.</p>
+            <p>Paste the key specification line here (up to 5,000 characters). For longer schedules or attachments, email the original file.</p>
+            <TrackedLink href={`mailto:${site.email}`} eventName="email_click" eventParameters={{ product_slug: "medium-voltage-xlpe-power-cables" }}>{site.email}</TrackedLink>
           </div>
           <InquiryForm compact />
         </div>
