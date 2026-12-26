@@ -15,6 +15,10 @@ const knowledgeHubSlugs = new Set([
   "shielded-vs-unshielded-control-instrumentation-cables",
 ]);
 
+function isBuildingWireGuide(guide: BuyerGuide) {
+  return buildingWireGuideSlugs.has(guide.slug) || guide.markdownSection === "Building Wire Buyer Guides";
+}
+
 function isSpecificationGuide(guide: BuyerGuide) {
   return knowledgeHubSlugs.has(guide.slug) || guide.markdownSection === "Standards & Specification Guides";
 }
@@ -48,8 +52,8 @@ export const metadata = createPageMetadata({
 });
 
 export default function ResourcesPage() {
-  const generalBuyerGuides = buyerGuides.filter((guide) => !buildingWireGuideSlugs.has(guide.slug) && !isSpecificationGuide(guide));
-  const buildingWireGuides = buyerGuides.filter((guide) => buildingWireGuideSlugs.has(guide.slug));
+  const generalBuyerGuides = buyerGuides.filter((guide) => !isBuildingWireGuide(guide) && !isSpecificationGuide(guide));
+  const buildingWireGuides = buyerGuides.filter(isBuildingWireGuide);
   const knowledgeHubGuides = buyerGuides.filter(isSpecificationGuide);
 
   return (

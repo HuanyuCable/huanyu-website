@@ -6,7 +6,7 @@ export type BuyerGuide = {
   description: string;
   excerpt: string;
   tags?: string[];
-  markdownSection?: "Buyer Guides" | "Standards & Specification Guides";
+  markdownSection?: "Buyer Guides" | "Building Wire Buyer Guides" | "Standards & Specification Guides";
 };
 
 const markdownGuides: Omit<BuyerGuide, "shortTitle">[] = [
@@ -81,6 +81,78 @@ const markdownGuides: Omit<BuyerGuide, "shortTitle">[] = [
     metaTitle: "Cable Type Tests vs Routine Tests and Sample Tests",
     description: "Check a GB/T cable test report against an IEC purchase order and trace a tested manufacturing length to two delivery drums.",
     excerpt: "Check which design a report covers and trace a tested cable length to its delivery drums.",
+  },
+  {
+    slug: "single-core-vs-multicore-power-cables",
+    markdownSection: "Buyer Guides",
+    tags: ["Buyer Guide", "Power Cable"],
+    title: "Single-Core vs Multicore Power Cables — How Many Metres Should You Order?",
+    metaTitle: "Single-Core vs Multicore Power Cables | 3 × 1C vs 1 × 3C",
+    description: "Compare a 3 × 1C feeder with a 1 × 3C cable, convert route length to order metres and check the unit behind each quotation.",
+    excerpt: "Work out the cable metres for a three-phase feeder and compare two quotes on the same basis.",
+  },
+  {
+    slug: "iec-60228-conductor-classes-1-2-5-6",
+    markdownSection: "Standards & Specification Guides",
+    tags: ["Buyer Guide", "Conductors"],
+    title: "IEC 60228 Conductor Classes 1, 2, 5 and 6 Explained",
+    metaTitle: "IEC 60228 Conductor Classes 1, 2, 5 and 6 | 6 mm² Example",
+    description: "Compare solid, stranded and flexible copper conductors using a 6 mm² example. Check strand diameter and DC resistance against the right class.",
+    excerpt: "See why two 6 mm² copper conductors can look different and how to check the figures on a test sheet.",
+  },
+  {
+    slug: "iec-60502-1-vs-iec-60502-2",
+    markdownSection: "Standards & Specification Guides",
+    tags: ["Buyer Guide", "Power Cable Standards"],
+    title: "IEC 60502-1 vs IEC 60502-2 — Which Part Belongs on the Cable Order?",
+    metaTitle: "IEC 60502-1 vs IEC 60502-2 | Voltage Scope and GB/T Review",
+    description: "Check which part of IEC 60502 a cable schedule calls for, then compare a Chinese GB/T 12706 submission with the project requirements.",
+    excerpt: "Review two power cable lines and see what to ask when the supplier submits a GB/T report for an IEC order.",
+  },
+  {
+    slug: "h07v-u-vs-h07v-r-vs-h07v-k",
+    markdownSection: "Building Wire Buyer Guides",
+    tags: ["Buyer Guide", "Building Wire"],
+    title: "H07V-U vs H07V-R vs H07V-K — A Building Wire Buyer’s Guide",
+    metaTitle: "H07V-U vs H07V-R vs H07V-K | 450/750 V Building Wire",
+    description: "Read the U, R and K suffixes on 450/750 V PVC building wire and compare a Chinese supplier’s proposed conductor, marking and approval documents.",
+    excerpt: "Compare three wire designations and check a proposed BV or BVR offer before approving a coil label.",
+  },
+  {
+    slug: "control-cable-vs-instrumentation-cable",
+    markdownSection: "Buyer Guides",
+    tags: ["Buyer Guide", "Industrial Control"],
+    title: "Control Cable vs Instrumentation Cable — How to Read Cores and Pairs",
+    metaTitle: "Control Cable vs Instrumentation Cable | Cores and Pairs",
+    description: "Compare 4C × 1.5 mm² with 2P × 1.5 mm². Use the signal list and wiring diagram to review a control or instrumentation cable quotation.",
+    excerpt: "Match a cable schedule to relay wiring or transmitter loops and find the missing details in a four-conductor offer.",
+  },
+  {
+    slug: "individual-vs-overall-screen-instrumentation-cables",
+    markdownSection: "Standards & Specification Guides",
+    tags: ["Buyer Guide", "Instrumentation"],
+    title: "Individual vs Overall Screens in Instrumentation Cables",
+    metaTitle: "Individual vs Overall Screen | Instrumentation Cables",
+    description: "Read a two-pair instrumentation cable drawing. Locate individual and overall screens, identify drain wires and flag quotation differences.",
+    excerpt: "Find out exactly what a supplier has put around each pair and around the complete cable assembly.",
+  },
+  {
+    slug: "1000v-vs-1500v-solar-dc-cables",
+    markdownSection: "Buyer Guides",
+    tags: ["Buyer Guide", "Solar Cable"],
+    title: "1000 V vs 1500 V Solar DC Cables — Which Voltage Is on the Datasheet?",
+    metaTitle: "1000 V vs 1500 V Solar DC Cable | How to Read the Rating",
+    description: "Separate PV system voltage, rated DC voltage and maximum permitted voltage. Check a supplier’s cable data against a solar project schedule.",
+    excerpt: "Review a solar cable offer when the inverter schedule, cable marking and datasheet show different voltage figures.",
+  },
+  {
+    slug: "60245-iec-53-vs-57-vs-66",
+    markdownSection: "Standards & Specification Guides",
+    tags: ["Buyer Guide", "Rubber Cable"],
+    title: "60245 IEC 53, 57 and 66 — How to Read a Rubber Cable Marking",
+    metaTitle: "60245 IEC 53 vs 57 vs 66 | Rubber Flexible Cable Types",
+    description: "Compare 60245 IEC 53, 57 and 66 by voltage, sheath and duty. Check H05RR-F, H05RN-F and H07RN-F references on a supplier’s offer.",
+    excerpt: "Use a partial cord marking to compare sheath material, duty and voltage before requesting a replacement.",
   },
 ];
 
