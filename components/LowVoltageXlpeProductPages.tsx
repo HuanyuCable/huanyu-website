@@ -319,9 +319,9 @@ export function Yjv22Yjv23ProductPage() {
 
 export function LowVoltageXlpeFamilyProductPage() {
   const models = [
-    ["YJV", "Copper · PVC sheath", "3 × 70 mm² + 1 × 35 mm²"],
-    ["YJY", "Copper · PE sheath", "4 × 50 mm²"],
-    ["YJLV", "Aluminium · PVC sheath", "4 × 95 mm²"],
+    ["YJV", "Cu/XLPE/PVC · Copper conductor, XLPE insulation, PVC sheath", "3 × 70 mm² + 1 × 35 mm²"],
+    ["YJY", "Cu/XLPE/PE · Copper conductor, XLPE insulation, PE sheath", "4 × 50 mm²"],
+    ["YJLV", "Al/XLPE/PVC · Aluminium conductor, XLPE insulation, PVC sheath", "4 × 95 mm²"],
   ];
 
   return (
@@ -360,8 +360,9 @@ export function LowVoltageXlpeFamilyProductPage() {
             <h3>Are all the cores the same size?</h3>
             <dl>
               <div><dt>4 × 95 mm²</dt><dd>Four cores, each with a cross-sectional area of 95 mm².</dd></div>
-              <div><dt>3 × 95 <strong>+ 1 × 50</strong> mm²</dt><dd>Three 95 mm² cores and one 50 mm² core. Please confirm the function of the smaller core.</dd></div>
+              <div><dt>3 × 95 <strong>+ 1 × 50</strong> mm²</dt><dd>The 50 mm² fourth core shown here is an example. Check the specified size before ordering.</dd></div>
             </dl>
+            <p><strong>3.5C × 95 mm² on your BOQ?</strong> This usually means three full-size cores and a smaller fourth core. Please confirm the fourth core’s size and function. <Link className={guide.inlineLink} href="/resources/3-5-core-vs-4-core-cable">Check the fourth core in a 3.5-core cable</Link>.</p>
             <p>Keep any N, PE or PEN marking as printed. PE on a core identifies a protective conductor. In a sheath description, PE means polyethylene.</p>
           </div>
           <div className={guide.routes}>
@@ -467,6 +468,7 @@ export function LowVoltageXlpeFamilyProductPage() {
 
       <InquirySection>
         <p>Have only the operating voltage and conductor size? Send them as written, together with the required length and destination.</p>
+        <p><strong>Example enquiry</strong> · 0.6/1 kV, Al/XLPE/PVC, 4 × 95 mm², 600 m.<br />If the armour requirement is unclear, send the original cable list with the installation details.</p>
         <p>Paste the key specification line here. Keep your message under 5,000 characters. For longer schedules or attachments, email the original file.</p>
         <TrackedLink href={`mailto:${site.email}`} eventName="email_click" eventParameters={{ product_slug: "low-voltage-xlpe-power-cables" }}>{site.email}</TrackedLink>
       </InquirySection>

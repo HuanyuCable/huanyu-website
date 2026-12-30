@@ -175,7 +175,7 @@ export function OverheadInsulatedCablesProductPage() {
             <span className="eyebrow">Product overview</span>
             <h2>JKYJ and JKLYJ for insulated overhead distribution</h2>
             <p>
-              JKYJ (copper) and JKLYJ (aluminium) are Chinese model references for XLPE-insulated overhead cable constructions. This page shows representative single-core options for overhead distribution lines. Huanyu Cable reviews project specifications and confirms the suitable manufacturing and supply arrangement before quotation.
+              JKYJ (copper) and JKLYJ (aluminium) are Chinese model references for XLPE-insulated overhead cable constructions. The JKYJ and JKLYJ examples on this page are single-core insulated cables. List any aerial bundled cable (ABC) or bare conductor, such as ACSR, on a separate BOQ line. Huanyu Cable reviews project specifications and confirms the suitable manufacturing and supply arrangement before quotation.
             </p>
           </article>
           <article className="xlpe-info-card">
@@ -304,7 +304,7 @@ export function OverheadInsulatedCablesProductPage() {
           </div>
           <ul className="detail-list">
             <li>System voltage / cable voltage designation</li>
-            <li>Requested construction: representative single-core overhead cable or a bundled arrangement (if applicable); provide the applicable cable schedule</li>
+            <li>Requested construction and cable schedule. For ABC, include phase sizes and any neutral or messenger details. For bare conductors, keep the original conductor code.</li>
             <li>Conductor material</li>
             <li>Nominal cross-section</li>
             <li>Insulation / covering requirement</li>

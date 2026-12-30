@@ -15,9 +15,9 @@ const lszhImages = {
 };
 
 const requirementTypes = [
-  ["Low smoke and halogen requirements", "Which layers must be halogen-free? Include any specified limits for smoke density and combustion gases."],
-  ["Flame retardance", "Does the specification call for a single-cable or bunched-cable flame spread test? Include the test reference and category, if specified."],
-  ["Fire resistance and circuit integrity", "How long must the circuit remain operational? Include the test method and any requirements for mechanical shock or water exposure."],
+  ["Low smoke and halogen requirements", "Which layers must be halogen-free? Include the smoke density limits (IEC 61034-2), halogen acid gas requirements (IEC 60754-1) and any pH and conductivity limits (IEC 60754-2) specified for the project."],
+  ["Flame retardance", "Is the test for a single cable (IEC 60332-1-2) or bunched cables (IEC 60332-3 series)? For bunched cables, include the specified part and category."],
+  ["Fire resistance and circuit integrity", "How long must the circuit keep operating during a fire? If IEC 60331 is specified, include the part number and duration. Send any separate mechanical shock or water exposure requirements."],
 ];
 
 const productFamilies = [
@@ -167,9 +167,10 @@ export function LszhFireSafeProductPage() {
               <div key={title}><dt>{title}</dt><dd>{question}</dd></div>
             ))}
           </dl>
+          <p>These references help identify the requested tests. Please send the relevant clause so we can check the required evidence for your cable design.</p>
           <div className={guide.routes}>
             <a href="#inquiry">Share fire test requirements</a>
-            <Link className="related-guide-link" href="/resources/lszh-vs-flame-retardant-vs-fire-resistant-cable">Compare materials and fire tests</Link>
+            <Link className="related-guide-link" href="/resources/lszh-vs-flame-retardant-vs-fire-resistant-cable">Compare LSZH, flame retardance and fire resistance</Link>
           </div>
         </div>
       </section>
@@ -183,6 +184,7 @@ export function LszhFireSafeProductPage() {
             </div>
             <p>This page covers finished cable products and cable design review, not raw LSZH compound supply. Check the base construction for <Link className={guide.inlineLink} href="/products/low-voltage-xlpe-power-cables">LV power cables</Link>, <Link className={guide.inlineLink} href="/products/building-wires-flexible-cables">building wires</Link> or <Link className={guide.inlineLink} href="/products/control-instrumentation-cables">control cables</Link> before specifying the required tests.</p>
           </div>
+          <p className={guide.notice}>For a 600/1000 V armoured power cable specified to BS 6724 or BS 7846, keep the exact standard and edition on your enquiry. BS 7846 includes fire resistance requirements. A low-smoke designation alone does not establish circuit integrity.</p>
           <div className="xlpe-model-grid lszh-type-grid">
             {productFamilies.map(([title, text]) => (
               <article key={title}>
@@ -224,7 +226,7 @@ export function LszhFireSafeProductPage() {
                 </table>
               </div>
               <div className="review-note">
-                N2XH, LS, LSHF or MICA alone cannot establish a WDZ or WDZN designation. Confirm the construction, test category and duration separately. Ask for the test report covering the specified cable.
+                N2XH, LS, LSHF or MICA alone cannot establish a WDZ or WDZN designation. Confirm the construction, test category and duration separately. Ask for the test report covering the specified cable. <Link className={guide.inlineLink} href="/resources/cable-standards-vs-certifications">Check what a standard or certificate covers</Link>.
               </div>
             </div>
             <aside className="product-section-visuals xlpe-image-stack product-compact-stack final-refined-stack">

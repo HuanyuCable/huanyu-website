@@ -41,7 +41,7 @@ const constructionRows = [
   ["Conductor screen", "Extruded semi-conductive layer."],
   ["Insulation", "XLPE insulation for medium voltage power distribution."],
   ["Insulation screen", "Extruded semi-conductive layer."],
-  ["Metallic screen", "Copper tape screen or other confirmed metallic screen design."],
+  ["Metallic screen", "Copper tape screen or other confirmed metallic screen design. Copper tape or copper wire screen (CWS)? Include the specified screen construction and area, if known. If the design is open, send the project requirements for review."],
   ["Filling / bedding", "Fillers, wrapping and bedding applied for multi-core or armoured construction where required."],
   ["Armour", "Unarmoured, steel tape armoured or steel wire armoured construction according to installation conditions."],
   ["Outer sheath", "PVC or PE outer sheath, with flame-retardant or LSZH options reviewed per project."],
@@ -53,10 +53,10 @@ const specificationRows = [
   ["Conductor material", "Copper or aluminum conductor options reviewed according to project requirements."],
   ["Number of cores", "Single-core or three-core designs, subject to voltage class, route design and confirmed specification."],
   ["Insulation and screens", "XLPE insulation with conductor screen, insulation screen and metallic screen according to confirmed design."],
-  ["Armour option", "Unarmoured, steel tape armour or steel wire armour selected according to installation conditions."],
+  ["Armour option", "Unarmoured, steel tape armour or steel wire armour selected according to installation conditions. For single-core AC circuits, the armour material needs a separate review. Please include any non-magnetic armour requirement."],
   ["Outer sheath", "PVC or PE sheath, with project-specific flame-retardant or LSZH options available for review."],
   ["Typical installation", "Underground duct, cable trench, cable tray, substation connection or direct-burial route where the cable design is properly selected."],
-  ["Specification review", "Relevant GB/T and IEC-based requirements can be reviewed against the confirmed cable design, voltage class, structure and testing scope."],
+  ["Specification review", "Relevant GB/T and IEC-based requirements can be reviewed against the confirmed cable design, voltage class, structure and testing scope. IEC 60502-2 covers rated voltages up to 30 kV (Uₘ = 36 kV). The 36 kV value alone does not establish compliance."],
 ];
 
 const armourGuidance = [
@@ -168,15 +168,19 @@ export function MediumVoltageXlpeProductPage() {
             <article>
               <h3>I know the system voltage</h3>
               <p className={guide.line}><span>11 kV system</span> or <span>33 kV network</span></p>
-              <p>Ask for the cable rating specified for the project. The network voltage alone cannot determine it.</p>
-              <p>Share the utility specification, maximum system voltage and earthing arrangement if available.</p>
+              <p>Ask for the cable rating specified for the project. The network voltage alone cannot determine it. Share the utility specification, maximum system voltage and earthing arrangement if available.</p>
+              <p>Does the BOQ just say “15 kV”? Send the line with its column heading so we can check whether it refers to the network or the cable rating. <Link className={guide.inlineLink} href="/resources/11kv-15kv-33kv-cable-voltage-ratings">Read voltage ratings on a tender</Link>.</p>
             </article>
             <article>
               <h3>I have a cable rating</h3>
               <p className={guide.line}><span>8.7/15 kV</span> · <span>3 × 185 mm²</span></p>
-              <p>Confirm the conductor and insulation materials. Is the metallic screen specified for each core or for the cable as a whole?</p>
-              <p>Include the screen material and cross-section, then any armour and outer sheath requirements.</p>
+              <p>Confirm the conductor and insulation materials. Include the screen material and cross-section, then any armour and outer sheath requirements.</p>
+              <p><strong>Tender example · 19/33 (36) kV armoured cable to BS 6622</strong> Keep the full rating and the specified edition. If alternatives are permitted, a 26/35 kV proposal needs a separate technical comparison and project approval.</p>
             </article>
+          </div>
+          <div className={guide.catalogue}>
+            <h3>Does your schedule say 3 × 185/25?</h3>
+            <p>Send the column heading with the entry. If “/25” denotes a 25 mm² metallic screen, confirm whether it applies to each core or to the whole cable. <Link href="/resources/copper-tape-vs-copper-wire-screen-mv-cables">Compare copper tape and wire screens</Link>.</p>
           </div>
           <div className={guide.catalogue}>
             <h3 id="mv-markings">N2XSY or NA2XSY?</h3>

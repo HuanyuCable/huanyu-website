@@ -24,8 +24,8 @@ const reviewItems: {
   description: string;
 }[] = [
   { number: "01", icon: "circuit", title: "Circuit Function", description: "Confirm control, signal or serial-data purpose" },
-  { number: "02", icon: "arrangement", title: "Core / Pair Arrangement", description: "Confirm core count, conductor size and pair arrangement where applicable" },
-  { number: "03", icon: "shield", title: "Shielding / Screening", description: "Confirm whether shielding is required and how it should be configured" },
+  { number: "02", icon: "arrangement", title: "Core / Pair Arrangement", description: "State the core or pair count and the size of each conductor." },
+  { number: "03", icon: "shield", title: "Shielding / Screening", description: "For paired cables, specify any individual pair screens, overall screen or combination required." },
   { number: "04", icon: "motion", title: "Flexibility & Motion", description: "Confirm fixed, flexible, cable-carrier or robotic movement requirement" },
   { number: "05", icon: "environment", title: "Installation Environment", description: "Confirm routing, mechanical conditions and operating environment" },
   { number: "06", icon: "document", title: "Standard & Documentation", description: "Confirm applicable project standard and required documents" },
@@ -127,9 +127,8 @@ const documentTypes = [
 const rfqItems = [
   "Application / connection purpose",
   "Control / signal / serial-data / motion requirement",
-  "Conductor size",
-  "Core count / pair arrangement",
-  "Shielding / screening requirement",
+  "Core count or pair arrangement, conductor size and circuit tag (if available)",
+  "Screening requirement, including position and material if specified",
   "Fixed / flexible / cable-carrier / robotic installation",
   "Applicable project standard, if specified",
   "Required documentation",
@@ -266,9 +265,16 @@ export function ControlInstrumentationPage() {
           <div className={styles.constructions}>
             <span className={styles.eyebrow}>04 / Representative constructions</span>
             <h2>Representative Cable Constructions</h2>
-            <p>Different connection tasks may require different conductor, core, shielding and sheath arrangements. The examples below are provided for construction review reference only.</p>
-            <p className={styles.constructionBoundary}>Representative examples only — actual conductor construction, core or pair arrangement, shielding, materials, dimensions and performance requirements shall be confirmed according to the selected cable type and project specification.</p>
-            <p className={styles.guideLink}>For buyer questions about overall and individual screens, foil, braid and armour, read our <Link href="/resources/shielded-vs-unshielded-control-instrumentation-cables">screening specification guide</Link>.</p>
+            <p>These examples illustrate how connection tasks affect cable construction. Confirm conductor design, core or pair arrangement, screening, materials, dimensions and performance against the selected cable type and project specification.</p>
+            <div className={styles.guideLink}>
+              <h3><Link href="/resources/control-cable-vs-instrumentation-cable">Four cores or two twisted pairs?</Link></h3>
+              <ul>
+                <li><strong>C-12 · Control · 4C × 1.5 mm²</strong> — Four cores for a relay circuit. Include the core numbers and circuit voltage.</li>
+                <li><strong>I-12 · Instrumentation · 2P × 1.5 mm²</strong> — Two twisted pairs for two 4–20 mA loops in this example. Each conductor is 1.5 mm². Include the pair IDs and screening arrangement.</li>
+              </ul>
+              <p>Four cores alone do not confirm two twisted pairs. A requirement for <Link href="/resources/individual-vs-overall-screen-instrumentation-cables">individual and overall screens</Link> means one screen around each pair and another around the complete bundle. If your BOQ only says “screened”, send the original line for review.</p>
+            </div>
+            <p className={styles.guideLink}>For foil, braid and armour, see our <Link href="/resources/shielded-vs-unshielded-control-instrumentation-cables">screening specification guide</Link>.</p>
             <div className={styles.constructionGrid}>
               {constructions.map((item, index) => (
                 <article className={styles.constructionItem} key={item.title}>
@@ -293,6 +299,7 @@ export function ControlInstrumentationPage() {
             <span className={styles.eyebrow}>05 / Documentation</span>
             <h2 id="control-documentation-title">Project Documentation</h2>
             <p>State the applicable project standard and required documentation in the RFQ. Availability is confirmed against the selected cable type and final project specification.</p>
+            <p>If an offer lists KVV, KYJV or DJYVP, keep the original circuit tag with the code. Include a construction drawing if available. For a project specifying BS EN 50288-7, include the applicable clauses and test requirements.</p>
             <ul className={styles.documentList}>
               {documentTypes.map((item) => <li key={item}><ControlTechnicalIcon kind="document" /><span>{item}</span></li>)}
             </ul>

@@ -6,6 +6,13 @@
   line-height: 1.6;
 }
 
+/* The four-column footer can be narrower than the unbroken email address. */
+@media (min-width: 981px) {
+  :global(main):has(> .page) + :global(.site-footer .footer-contact-column a[href^="mailto:"]) {
+    overflow-wrap: anywhere;
+  }
+}
+
 .page h2 {
   margin: 0 0 14px;
   color: var(--navy);
@@ -273,14 +280,11 @@
 .technicalLayout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 42px; align-items: start; }
 .constructions > p { max-width: 790px; margin: 0; color: #526675; font-size: 13px; line-height: 1.56; }
 
-.constructionBoundary {
-  margin-top: 14px !important;
-  padding: 10px 13px;
-  border-left: 2px solid var(--orange);
-  background: #f5f7f8;
-  color: #64747f !important;
-  font-size: 10.5px !important;
-}
+.constructions .guideLink h3 { margin: 0; font-size: 16px; }
+.constructions .guideLink ul { margin: 8px 0; padding-left: 20px; }
+.constructions .guideLink li + li { margin-top: 6px; }
+.constructions .guideLink p { margin: 0; }
+.documentation > p + p { margin-top: 12px; }
 
 .guideLink { margin-top: 14px !important; color: #405462 !important; font-size: 13px !important; line-height: 1.6 !important; }
 .guideLink a { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

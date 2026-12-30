@@ -229,7 +229,7 @@ export function SolarCablesCategoryPage() {
         <div className="container">
           <div className="section-heading">
             <div><span className="eyebrow">Solar DC cable range</span><h2>Available Solar Cable Types</h2></div>
-            <p>For projects referencing EN 50618, review H1Z2Z2-K requirements. PV1-F can be reviewed where that designation or the applicable project specification is requested.</p>
+            <p>For projects referencing EN 50618, review H1Z2Z2-K requirements. PV1-F can be reviewed where that designation or the applicable project specification is requested. For a 1 × 4 mm² or 1 × 6 mm² enquiry, include the cable marking and voltage requirement from your project schedule.</p>
           </div>
           <div className="product-family-grid solar-product-family-grid">
             {solarProducts.map((product) => (
@@ -290,6 +290,10 @@ export function SolarCablesCategoryPage() {
               </tbody>
             </table>
           </div>
+          <p style={{ marginTop: 24 }}>
+            <strong>Does your schedule say <Link href="/resources/1000v-vs-1500v-solar-dc-cables"><u>1000 V DC or 1500 V DC</u></Link>?</strong><br />
+            Tell us whether the figure refers to the PV system or the cable’s rated DC voltage. Keep any maximum permitted voltage and its conditions separate. If the project specifies IEC 62930, include that requirement and the documents you need.
+          </p>
           <div className="solar-guidance"><Link href="/products/h1z2z2-k-solar-dc-cable">For new projects following EN 50618, review H1Z2Z2-K Solar DC Cable. <span>-&gt;</span></Link></div>
           <div className="solar-guidance">
             <Link href="/resources/pv1-f-vs-h1z2z2-k-solar-cable-selection-guide">Need to compare PV1-F and H1Z2Z2-K requirements? Review the Solar Cable Selection Guide before preparing your RFQ. <span>-&gt;</span></Link>
@@ -301,7 +305,13 @@ export function SolarCablesCategoryPage() {
 
       <section className="section quote-section" id="inquiry">
         <div className="container quote-grid">
-          <div><span className="eyebrow light">Solar cable enquiry</span><h2>Request a Solar Cable Quote</h2><p>Send the cable designation, conductor size, quantity, colour, packing and delivery destination for quotation.</p></div>
+          <div>
+            <span className="eyebrow light">Solar cable enquiry</span>
+            <h2>Request a Solar Cable Quote</h2>
+            <p>Send the cable designation, conductor size, quantity, colour, packing and delivery destination for quotation.</p>
+            <p>Use the cable marking or project specification to identify the cable type. List the length for each colour separately.</p>
+            <p><strong>Example enquiry</strong> · H1Z2Z2-K, EN 50618, 1 × 6 mm². Red 500 m, black 500 m. Total 1,000 m. Please confirm the available test documents for this size.</p>
+          </div>
           <InquiryForm compact />
         </div>
       </section>

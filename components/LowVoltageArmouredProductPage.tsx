@@ -124,6 +124,7 @@ export function LowVoltageArmouredProductPage() {
             <p><strong>N2XBY · Indonesia</strong> — Check the rated voltage, core count and tape material before selecting an armoured cable.</p>
             <small>Catalogue examples from CADIVI (Vietnam) and SUPREME (Indonesia).</small>
           </div>
+          <p className={guide.notice}><strong>Does your BOQ say Cu/XLPE/PVC/SWA/PVC?</strong> The first PVC may describe bedding beneath the steel wires. The final PVC is the outer sheath. Send the layer drawing if the quotation uses a shorter description. <Link className={guide.inlineLink} href="/resources/cu-xlpe-swa-pvc-cable-meaning">Read the layers in Cu/XLPE/SWA/PVC</Link>.</p>
           <p className={guide.notice}>If SWA is specified, any change to STA requires your approval.</p>
           <div className={guide.routes}>
             <a href="#inquiry">Send your specification</a>
@@ -244,6 +245,7 @@ export function LowVoltageArmouredProductPage() {
               <h2>Review Cable Standards for Your Project Market</h2>
             </div>
             <p>Requirements vary by country, utility and project. Confirm the applicable standard and cable design against the tender documents and installation conditions.</p>
+            <p><strong>BS 5467 on the schedule?</strong> Send the voltage, core arrangement, conductor material and specified armour. For a single-core AC cable marked AWA, keep the aluminium wire armour requirement on a separate enquiry line.</p>
           </div>
           <div className="spec-table xlpe-spec-table">
             <div><strong>Nigeria</strong><span>NESIS 2015 lists armoured PVC-insulated cables and XLPE cables with reference to NIS IEC 60502-1 for fixed wiring. Its voltage-grading provisions identify 600/1000V grades for PVC-insulated, PVC-sheathed armoured cable and XLPE-insulated, PVC-sheathed armoured cable under NIS IEC 60502.</span></div>
